@@ -7,6 +7,7 @@ using namespace std;
 
 #define rep(i, begin, end) for (int i = (int)(begin), i##ed = (end); i < i##ed; ++i)
 #define fin(i, v) for (auto &i : v)
+#define fif(i, v, e) for (auto &i : v) if (e)
 #define all(v) begin(v), end(v)
 #define len(v) (int)(v).size()
 
@@ -14,6 +15,8 @@ using ll = long long;
 using pii = pair<int, int>;
 using vi = vector<int>;
 using vvi = vector<vi>;
+
+const int INF = 0x3f3f3f3f;
 
 int main() {
 	cin.tie(0)->sync_with_stdio(0);
