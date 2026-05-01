@@ -1,2 +1,10 @@
+# compiled binaries (no file extension)
+*
+!*.*
+!*/
+
+# explicit ignores
 luogu-problem-creator/pkg/
 luogu-problem-creator/*.pkg.tar.zst
+*:Zone.Identifier
+.claude/
