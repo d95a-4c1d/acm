@@ -52,20 +52,26 @@ struct sgt
         if (l == r)
             return l;
         int mid = (l + r) / 2;
-        if (o->ls && k <= o->ls->sum)
-            return _kth(k, o->ls, l, mid);
+        if (o->rs && k <= o->rs->sum)
+            return _kth(k, o->rs, mid + 1, r);
         else
-            return _kth(k - o->ls->sum, o->rs, mid + 1, r);
+            return _kth(k - (o->rs ? o->rs->sum : 0), o->ls, l, mid);
     }
 
-    int _sum(int ql, int qr, node *o, int l, int r)
+    int _sum_topk(int k, node *o, int l, int r)
     {
-        if (!o || qr < l || r < ql)
+        if (!o || k <= 0)
             return 0;
-        if (ql <= l && r <= qr)
+        if (k >= o->sum)
             return o->sum2;
+        if (l == r)
+            return k * l;
         int mid = (l + r) / 2;
-        return _sum(ql, qr, o->ls, l, mid) + _sum(ql, qr, o->rs, mid + 1, r);
+        if (o->rs && o->rs->sum >= k)
+            return _sum_topk(k, o->rs, mid + 1, r);
+        int res = 0;
+        if (o->rs) res += o->rs->sum2, k -= o->rs->sum;
+        return res + _sum_topk(k, o->ls, l, mid);
     }
 
     void insert(int x)
@@ -79,11 +85,9 @@ struct sgt
         return _kth(k, root, 1, MAXX);
     }
 
-    int sum(int ql, int qr)
+    int sum_topk(int k)
     {
-        if (ql > qr)
-            return 0;
-        return _sum(ql, qr, root, 1, MAXX);
+        return _sum_topk(k, root, 1, MAXX);
     }
 };
 
@@ -128,7 +132,7 @@ signed main(void)
 
                 int left = workcnt - workcurr;
                 if (q <= old.size())
-                    ans += L * old.sum(old.kth(q), old.kth(min(old.size(), q + left - 1)));
+                    ans += L * (old.sum_topk(q + left - 1) - old.sum_topk(q - 1));
                 
                 ++workcnt;
                 for (auto [x, _] : cur)
