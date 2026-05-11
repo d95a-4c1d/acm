@@ -16,13 +16,18 @@ int main(void)
         vector<bool> t(n + 2);
 
         #define REP for (int i = 1; i <= n; ++i)
-        #define NO cout << "NO\n"
 
         REP s[i] = str[i - 1];
-        REP t[i] = s[i] == s[i - 1] || s[i] == s[i + 1] ? 1 : 0;
+
+        int be = 0, ed = 0;
+        REP 
 
         int len = 0, maxlen = 0, cnt = 0;
         REP maxlen = max(maxlen, len = t[i] ? len + 1 : 0);
         REP if (t[i] && !t[i - 1]) ++cnt;
+        if (cnt == 1 && maxlen == 3 || maxlen <= 2)
+            cout << "YES\n";
+        else
+            cout << "NO\n";
     }
 }
