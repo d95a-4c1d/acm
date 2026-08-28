@@ -1,10 +1,55 @@
-# compiled binaries (no file extension)
-*
-!*.*
+# Compiler and linker output
+*.exe
+*.o
+*.obj
+*.so
+*.dll
+*.dylib
+*.class
+*.pdb
+
+# Common extensionless competitive-programming binaries
+**/[a-z]
+**/[A-Z]
+**/std
+**/sol
+**/brute
+**/gen
+**/checker
+# Single-letter problem directories must remain traversable.
 !*/
 
-# explicit ignores
+# Generated answers, logs and profiling data
+*.log
+perf.data*
+core
+core.*
+
+# Archives and package output
+*.zip
+*.rar
+*.7z
+*.tar
+*.tar.gz
+*.pkg.tar.zst
 luogu-problem-creator/pkg/
-luogu-problem-creator/*.pkg.tar.zst
-*:Zone.Identifier
+
+# Editor, assistant and operating-system metadata
+.vscode/
+.idea/
 .claude/
+.agents/
+.DS_Store
+Thumbs.db
+*:Zone.Identifier
+
+# Language and build caches
+__pycache__/
+*.py[cod]
+.cache/
+build/
+cmake-build-*/
+
+# Local scratch space
+tmp/
+temp/

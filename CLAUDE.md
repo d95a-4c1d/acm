@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Repository Overview
 
-ACM赛制比赛（XCPC）的练习题整理仓库，用 git 托管以支持多设备同步开发。代码按算法专题分类，每个题目存放在对应分类目录下，目录命名为 `[OJ ID] [题目标题]`。每个解题代码是一个独立的 `.cpp` 文件（通常命名为 `a.cpp`）。
+OI 与 XCPC 练习题合并仓库。单题按算法专题分类，套题统一放在 `contest/`。题目目录推荐命名为 `[OJ ID] [题目标题]`，主解通常命名为 `a.cpp`。
 
 ## Code Conventions
 
@@ -25,13 +25,16 @@ ACM赛制比赛（XCPC）的练习题整理仓库，用 git 托管以支持多�
 
 | Directory | Content |
 |-----------|---------|
-| `treedp/` | Tree DP problems (POI series: P3478, P3523, P3565, P3574, P3576, P3596) |
-| `graph/` | Graph theory problems |
-| `knapsack/` | Knapsack DP problems |
-| `vp/contest/` | Virtual contest solutions |
-| `xidian/pre/2026/` | Xidian University选拔赛 solutions |
-| `template/` | `template.cpp` — standard starting template |
+| `contest/` | 正赛、VP、模拟赛和选拔赛套题 |
+| `dp/` | 一般 DP、背包、树形 DP、区间 DP |
+| `graph/`, `data-structure/` | 图论与数据结构单题 |
+| `math/`, `string/`, `geometry/` | 数学、字符串与计算几何单题 |
+| `search/`, `greedy/` | 搜索与贪心单题 |
+| `sorting/`, `enumeration/`, `prefix-sum/` | 排序、枚举与前缀和单题 |
+| `template/` | 开题骨架及按知识点拆分的模板 |
 | `luogu-problem-creator/` | Arch Linux PKGBUILD for a Luogu problem batch-creation tool |
+
+完整目录规则与 OI 合并边界见 `MERGE_PLAN.md`。
 
 ## Build & Run
 
