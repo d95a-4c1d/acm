@@ -37,7 +37,20 @@ acm/
 
 原 ACM 的 `knapsack/` 已归入 `dp/knapsack/`，`treedp/` 已归入 `dp/tree-dp/`；散落的 `vp/` 与 `xidian/pre/2026/` 已分别并入 `contest/Legacy VP/` 和 `contest/Xidian 2026 Selection/`。
 
-## 3. OI 内容映射
+## 3. OI Wiki 式专题层级
+
+单题目录采用 OI Wiki 的“领域 / 方法 / 题目”层级，而不是只停留在宽泛的顶层算法名。当前叶子目录包括：
+
+- `dp/{knapsack,interval-dp,tree-dp,state-compression,basic}`；
+- `graph/{tree,shortest-path,flow,connectivity,traversal,basic}`，其中树上问题包含 `hld`、`centroid-decomposition`，短路细分为 `dijkstra`、`spfa`、`negative-cycle`，流细分为 `dinic`、`min-cost-flow`；
+- `data-structure/{segment-tree,fenwick-tree,disjoint-set,persistent,block,monotonic,balanced-tree,basic}`；
+- `divide-and-conquer/{cdq,segment-tree-divide,basic}`；
+- `math/{number-theory,polynomial,linear-algebra,basic}`，`string/{trie,ac-automaton,palindrome,basic}`，`geometry/{convex-hull,sweep-line,basic}`；
+- `search/{dfs,bfs,binary-search,meet-in-the-middle,basic}`。
+
+`basic/` 不是临时杂项目录，而是本专题的通用方法叶子；只有在题意和实现都不足以可靠落到更专门的方法时使用。比赛内容仍一律留在 `contest/`，不因赛题使用的算法而拆散。
+
+## 4. OI 内容映射
 
 | OI 原位置 | ACM 新位置 | 判定 |
 | --- | --- | --- |
@@ -67,7 +80,7 @@ acm/
 
 这轮移动了 U588409、U589134、假期计划、消防车等图题，以及小A的染色、吃树、思维、销毁证据等树形 DP；同时拆出了二维树状数组、可持久化并查集、费用流、单调栈、线段树和矩阵快速幂。完全相同的传送、星战、策略游戏副本按内容哈希去重，不同版本使用 `-oi` 后缀保留。
 
-## 4. 2026 多校场次映射
+## 5. 2026 多校场次映射
 
 `/root/vp/old/1..13`、`/root/vp/14`、`14(2)`、`15..19` 共 20 个原场次目录。它们按最早文件时间与正式比赛日期匹配，整理为杭电、牛客各 10 场。旧 13 个目录的创建时间在批量复制时被统一重置为 8 月 11 日，因此使用仍保留的最早修改时间；14 以后使用创建时间，并用比赛日期交叉验证。
 
@@ -99,7 +112,7 @@ acm/
 
 一个原目录只对应一场比赛，不因其中偶尔出现另一种题号命名而拆出额外场次。目标路径为 `contest/2026杭电多校/<场次>` 和 `contest/2026牛客多校/<场次>`。
 
-## 5. 文件迁移与清理边界
+## 6. 文件迁移与清理边界
 
 本次迁移保留：
 
@@ -119,7 +132,7 @@ acm/
 
 按内容哈希核对后，OI 中只有 4 个 C++ 文件未进入 ACM：`hello/hello.cpp`、仓库根测试文件、未完成的后缀数组草稿和 `luogu/testlist.cpp` 题单工具；它们都不是有效题解或可用模板。
 
-## 6. 模板整理依据
+## 7. 模板整理依据
 
 编码习惯以 2026 年较新的 ACM 提交和 OI 最近修改为主要样本，优先采用：
 
@@ -133,13 +146,13 @@ acm/
 
 `template/template.cpp` 只承担开题骨架，不再混入具体数据结构。知识点实现拆到子目录，目前包含 DSU、Fenwick、迭代线段树、Dijkstra、Dinic、ModInt、KMP 前缀函数和凸包。旧权值线段树及对拍仍保留，后续可在验证接口后移入 `data-structure/`。
 
-## 7. `.gitignore` 策略
+## 8. `.gitignore` 策略
 
 忽略规则从“默认忽略所有无扩展名文件”调整为显式规则，原因是前者会静默漏掉无扩展名脚本和资料。新规则覆盖编译链接产物、单字母竞赛可执行文件、归档、生成答案、性能数据、编辑器元数据、语言缓存与本地临时目录。
 
 `.in`、`.out` 和 `.ans` 不全局忽略：手写样例、正式测试数据及对应输出都需要跟踪，包括大数据。由于默认编译文件 `a.out` 与测试输出扩展名冲突，提交前通过文件类型检查拦截 ELF，而不使用扩展名误伤正常输出。
 
-## 8. 后续维护流程
+## 9. 后续维护流程
 
 1. 先判断是单题还是套题。套题直接创建 `contest/<正式赛事名>/`。
 2. 单题确定核心算法后创建 `<algorithm>/[OJ-ID] 题目名/`。
@@ -148,7 +161,7 @@ acm/
 5. 提交前运行 `git status --ignored`，确认没有二进制进入暂存区；`.in/.out` 大数据应正常保留。
 6. 若暂时无法分类，先在工作区确认题意和核心算法，不新建长期存在的 `misc/`；确认后再提交到目标目录。
 
-## 9. Git 历史方案
+## 10. Git 历史方案
 
 当前采用“内容合并”：新结构进入 ACM 的一次重组提交，OI 仓库历史继续由 `/root/OI/.git` 保存。这种方式让主仓库历史清晰，也避免将早期 310 MB 的二进制对象带入 ACM。
 

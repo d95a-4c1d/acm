@@ -7,18 +7,18 @@
 | 目录 | 内容 |
 | --- | --- |
 | `contest/` | 正赛、网络赛、选拔赛、Codeforces/AtCoder Round、VP、模拟赛 |
-| `dp/` | 背包、树形 DP、区间 DP 及一般动态规划 |
-| `graph/` | 最短路、网络流、生成树、树上问题等 |
-| `data-structure/` | 树状数组、线段树、并查集、可持久化结构等 |
-| `divide-and-conquer/` | CDQ、点分治、线段树分治等 |
-| `math/` | 数论、FFT、代数与计数 |
-| `string/`, `geometry/` | 字符串、计算几何 |
-| `search/`, `greedy/` | 搜索、贪心 |
+| `dp/` | `knapsack`、`interval-dp`、`tree-dp`、`state-compression`、`basic` |
+| `graph/` | `tree`、`shortest-path`、`flow`、`connectivity`、`basic` |
+| `data-structure/` | 线段树、树状数组、并查集、可持久化、分块、单调结构、平衡树等 |
+| `divide-and-conquer/` | `cdq`、`segment-tree-divide`、`basic` |
+| `math/` | `number-theory`、`polynomial`、`linear-algebra`、`basic` |
+| `string/`, `geometry/` | 字典树、AC 自动机、回文；凸包、扫描线等 |
+| `search/`, `greedy/` | DFS、BFS、二分、折半搜索；贪心 |
 | `sorting/`, `enumeration/`, `prefix-sum/` | 排序、枚举、前缀和 |
 | `construction/`, `simulation/`, `randomized/` | 构造、模拟、随机化 |
 | `template/` | 开题骨架与按知识点拆分的模板 |
 
-单题目录推荐命名为 `[OJ-ID] 题目名`。同一题的主解保留为 `a.cpp`，对拍、暴力和不同做法使用 `brute.cpp`、`gen.cpp`、`sol2.cpp` 等可辨识名称。
+单题路径遵循 OI Wiki 的专题层级：先选顶层领域，再选能确定的最细核心方法，例如 `graph/shortest-path/dijkstra/`、`data-structure/segment-tree/`、`search/meet-in-the-middle/`。若题目不能可靠归入某个叶子，才放进本领域的 `basic/`；不以 OJ 或题目名称猜测算法。单题目录推荐命名为 `[OJ-ID] 题目名`。同一题的主解保留为 `a.cpp`，对拍、暴力和不同做法使用 `brute.cpp`、`gen.cpp`、`sol2.cpp` 等可辨识名称。
 
 ## 编译
 

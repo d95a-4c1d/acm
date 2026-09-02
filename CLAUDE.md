@@ -26,10 +26,11 @@ OI 与 XCPC 练习题合并仓库。单题按算法专题分类，套题统一�
 | Directory | Content |
 |-----------|---------|
 | `contest/` | 正赛、VP、模拟赛和选拔赛套题 |
-| `dp/` | 一般 DP、背包、树形 DP、区间 DP |
-| `graph/`, `data-structure/` | 图论与数据结构单题 |
-| `math/`, `string/`, `geometry/` | 数学、字符串与计算几何单题 |
-| `search/`, `greedy/` | 搜索与贪心单题 |
+| `dp/` | `basic`、`knapsack`、`tree-dp`、`interval-dp`、`state-compression` |
+| `graph/` | `tree`、`shortest-path`、`flow`、`connectivity`、`traversal`、`basic` |
+| `data-structure/` | `segment-tree`、`fenwick-tree`、`disjoint-set`、`persistent`、`block` 等 |
+| `math/`, `string/`, `geometry/` | 按 OI Wiki 的二级专题继续划分 |
+| `search/`, `greedy/` | DFS、BFS、二分、折半搜索；贪心单题 |
 | `sorting/`, `enumeration/`, `prefix-sum/` | 排序、枚举与前缀和单题 |
 | `template/` | 开题骨架及按知识点拆分的模板 |
 | `luogu-problem-creator/` | Arch Linux PKGBUILD for a Luogu problem batch-creation tool |
