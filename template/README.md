@@ -5,7 +5,7 @@
 | 目录 | 内容 |
 | --- | --- |
 | `data-structure/` | 并查集、树状数组、迭代线段树、权值线段树 |
-| `graph/` | Dijkstra、Dinic 最大流 |
+| `graph/` | Dijkstra、Dinic 最大流、Tarjan 点双连通分量 |
 | `math/` | 快速幂、模整数 |
 | `string/` | KMP 前缀函数 |
 | `geometry/` | 整数点、叉积、凸包 |

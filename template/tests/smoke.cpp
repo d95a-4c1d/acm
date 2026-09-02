@@ -4,6 +4,7 @@
 #include "../geometry/convex-hull.hpp"
 #include "../graph/dijkstra.hpp"
 #include "../graph/dinic.hpp"
+#include "../graph/vertex-biconnected-components.hpp"
 #include "../math/modint.hpp"
 #include "../string/prefix-function.hpp"
 #include <cassert>
@@ -34,6 +35,22 @@ int main(void)
     flow.add_edge(1, 3, 2);
     flow.add_edge(2, 3, 1);
     assert(flow.max_flow(0, 3) == 3);
+
+    vector<pair<int, int>> records{{0, 1}, {1, 2}, {2, 0},
+                                   {1, 3}, {3, 4}, {4, 1}};
+    vertex_bcc::Graph bcc_graph(6, records);
+    vertex_bcc::Tarjan tarjan;
+    vector<vector<int>> components;
+    for (const auto &component : tarjan.find_components(bcc_graph))
+    {
+        vector<int> ids;
+        for (const auto *v : component)
+            ids.push_back(v - bcc_graph.verts.data());
+        sort(ids.begin(), ids.end());
+        components.push_back(move(ids));
+    }
+    sort(components.begin(), components.end());
+    assert((components == vector<vector<int>>{{0, 1, 2}, {1, 3, 4}, {5}}));
 
     using Mint = ModInt<1000000007>;
     assert(Mint(2).pow(10).val == 1024);
