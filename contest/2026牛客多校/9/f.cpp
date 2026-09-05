@@ -1,54 +1,78 @@
 #include <iostream>
 #include <vector>
-#include <queue>
+#include <utility>
 #include <optional>
+#include <list>
+#include <variant>
+#include <queue>
+#include <algorithm>
 using namespace std;
 
-const int MAXN = 5e5 + 5;
-int n, p[MAXN], fa[MAXN];
-long long ans;
-re val[MAXN];
-queue<int> todo;
+using Diag = pair<bool, bool>;
+using ll = long long;
 
 struct re
 {
-    int l, r, b, t;
-    int len(void) {return r - l + 1;}
+    int btm, top;
+    Diag diag;
+    int size(void) { return top - btm + 1; }
 };
 
-optional<pair<re, long long>> merge(re a, re b)
+pair<ll, optional<re>> make_merge(ll now, re lhs, re rhs)
 {
-    if (a.t + 1 < b.b || b.t + 1 < a.b)
-        return nullopt;
-    return make_pair(re{
-        min(a.l, b.l), max(a.r, b.r),
-        min(a.b, b.b), max(a.t, b.t)},
-        2ll * a.len() * b.len());
+    if (lhs.top + 1 != rhs.btm && rhs.top + 1 != lhs.btm)
+        return {0, nullopt};
+
+    Diag diag = make_pair(false, false);
+    if (lhs.top > rhs.top && !(lhs.diag.first && rhs.diag.first))
+        return make_pair(0, nullopt);
+    else
+        diag.first = true;
+    if (lhs.top < rhs.top && !(lhs.diag.second && rhs.diag.second))
+        return make_pair(0, nullopt);
+    else
+        diag.second = true;
+
+    return {
+        now + lhs.size() + rhs.size() - 1,
+        re{
+            min(lhs.btm, rhs.btm),
+            max(lhs.top, rhs.top),
+            diag}};
 }
 
-int root(int x)
-{
-    return fa[x] = fa[x] == x ? x : root(fa[x]);
-}
+using Iter = list<re>::iterator;
 
-void try_expand(int i)
+struct Event
 {
-    re reg = val[root(i)];
-    auto [l, r, b, t] = reg;
-    if (i <= 1 || i >= n || (l < i && i < r))
-        return;
-    if (i == l)
+    ll time;
+    Iter it;
+    optional<re> r;
+
+    friend bool operator < (Event lhs, Event rhs)
     {
-        re lreg =  val[root(i - 1)];
-        auto res = merge(reg, lreg);
-        if (res)
-        {
-            ;
-        }
+        return lhs.time > rhs.time;
     }
-}
+};
 
-int main(void)
+
+struct Visitor
 {
-    cin >> n;
+    list<re> &lst;
+
+    void operator()(Event ev)
+    {
+        if (ev.r)
+            lst.insert(lst.erase(ev.it, next(ev.it, 2)), *ev.r);
+    }
+};
+
+ll solve(list<re> lst)
+{
+    ll time = 0;
+    priority_queue<Event> q;
+    for (auto it = lst.begin(); it != lst.end(); ++it)
+    {
+        q.push(Event{0, it, *it});
+    }
 }
