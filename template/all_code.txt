@@ -1,0 +1,792 @@
+===== README.md =====
+# Template
+
+模板按知识点拆分，文件均可单独复制。`template.cpp` 是默认开题文件；其余文件只提供数据结构或算法实现，不绑定题目输入输出。
+
+| 目录 | 内容 |
+| --- | --- |
+| `data-structure/` | 并查集、树状数组、迭代线段树、权值线段树 |
+| `graph/` | Dijkstra、Dinic 最大流、Tarjan 点双连通分量 |
+| `math/` | 快速幂、模整数 |
+| `string/` | KMP 前缀函数 |
+| `geometry/` | 整数点、叉积、凸包 |
+
+默认使用 C++23：
+
+```bash
+g++ -std=c++23 -O2 -Wall -Wextra -Wshadow a.cpp
+```
+
+模板风格以仓库中 2026 年较新的代码为准：`using namespace std`、四空格缩进、`main(void)`、`cin.tie(nullptr)->sync_with_stdio(false)`，简单题优先按需引入标准库头文件。保留 `rep/all/len` 作为常用短写，但知识点模板不依赖宏。
+
+`tests/smoke.cpp` 检查各知识点模板的基本接口，`tests/weighted-segment-tree.cpp` 对权值线段树进行随机对拍。
+===== data-structure/dsu.hpp =====
+#pragma once
+#include <algorithm>
+#include <numeric>
+#include <vector>
+using namespace std;
+
+struct DSU
+{
+    vector<int> fa, siz;
+
+    explicit DSU(int size) : fa(size), siz(size, 1)
+    {
+        iota(fa.begin(), fa.end(), 0);
+    }
+
+    int find(int x)
+    {
+        return fa[x] == x ? x : fa[x] = find(fa[x]);
+    }
+
+    bool merge(int x, int y)
+    {
+        x = find(x), y = find(y);
+        if (x == y)
+            return false;
+        if (siz[x] < siz[y])
+            swap(x, y);
+        fa[y] = x;
+        siz[x] += siz[y];
+        return true;
+    }
+
+    bool same(int x, int y)
+    {
+        return find(x) == find(y);
+    }
+};
+===== data-structure/fenwick.hpp =====
+#pragma once
+#include <vector>
+using namespace std;
+
+template <class T>
+struct Fenwick
+{
+    int n;
+    vector<T> t;
+
+    explicit Fenwick(int size) : n(size), t(size + 1) {}
+
+    void add(int p, T x)
+    {
+        for (; p <= n; p += p & -p)
+            t[p] += x;
+    }
+
+    T sum(int p) const
+    {
+        T ans{};
+        for (; p > 0; p -= p & -p)
+            ans += t[p];
+        return ans;
+    }
+
+    T sum(int l, int r) const
+    {
+        return sum(r) - sum(l - 1);
+    }
+
+    int lower_bound(T x) const
+    {
+        int p = 0;
+        T pref{};
+        int step = 1;
+        while ((step << 1) <= n)
+            step <<= 1;
+        for (; step; step >>= 1)
+            if (p + step <= n && pref + t[p + step] < x)
+                pref += t[p += step];
+        return p + 1;
+    }
+};
+===== data-structure/segment-tree.hpp =====
+#pragma once
+#include <vector>
+using namespace std;
+
+template <class T>
+struct SegmentTree
+{
+    int n;
+    T unit;
+    vector<T> t;
+
+    SegmentTree(int size, T identity)
+        : n(size), unit(identity), t(2 * size, identity) {}
+
+    T merge(const T &x, const T &y) const
+    {
+        return x + y;
+    }
+
+    void set(int p, T x)
+    {
+        t[p += n] = x;
+        for (p >>= 1; p; p >>= 1)
+            t[p] = merge(t[p << 1], t[p << 1 | 1]);
+    }
+
+    T query(int l, int r) const
+    {
+        T lhs = unit, rhs = unit;
+        for (l += n, r += n; l < r; l >>= 1, r >>= 1)
+        {
+            if (l & 1)
+                lhs = merge(lhs, t[l++]);
+            if (r & 1)
+                rhs = merge(t[--r], rhs);
+        }
+        return merge(lhs, rhs);
+    }
+};
+===== data-structure/weighted-segment-tree.hpp =====
+#pragma once
+#include <vector>
+using namespace std;
+using ll = long long;
+
+// 权值线段树 —— 维护"数值的出现次数和总和"
+//
+// 前置知识：普通线段树维护的是"区间"，比如区间和、区间最值。
+// 权值线段树把"数值本身"当成下标（值域），维护每个数值出现的次数 cnt 和总和 sum。
+// 因此它能回答："第 k 大的数是谁？""前 k 大的数之和是多少？"
+//
+// 要求值域是整数且在 [0, n-1] 范围内，需要提前离散化。
+
+// 存储方式：zkw 线段树（堆式存储）
+// 叶子节点在下标 [n, 2n-1]，根节点在下标 1。
+// 节点 i 的左孩子是 2*i，右孩子是 2*i+1。
+// n 取大于值域大小的 2 的幂（例如值域大小 5 时 n=8），确保叶子够用。
+// 为什么要 2 的幂？这样每片叶子能唯一对齐，父子关系用位运算就能算出来。
+
+struct w_sgt {
+    int n;
+    vector<int> cnt;  // cnt[i] = 节点i对应区间内有多少个数
+    vector<ll> sum;   // sum[i]  = 节点i对应区间内所有数的总和
+
+    explicit w_sgt(int size) : n(size), cnt(2 * size), sum(2 * size) {}
+
+    // 插入（或删除）一个数 x
+    // val 默认为 1（插入），传 -1 表示删除
+    void ins(int x, int val = 1) {
+        // 第1步：更新叶子节点（下标 n + x）
+        // 叶子只代表单个数值 x
+        int i = x + n;
+        cnt[i] += val;       // 出现次数 +1
+        sum[i] += (ll)x * val; // 数值总和 += x
+
+        // 第2步：自底向上更新所有祖先
+        // i /= 2 就是跳到父节点，直到根（i == 0 时说明越过了根，停止）
+        for (i /= 2; i; i /= 2) {
+            // 父节点的 cnt = 左孩子 cnt + 右孩子 cnt
+            cnt[i] = cnt[i * 2] + cnt[i * 2 + 1];
+            // 父节点的 sum = 左孩子 sum + 右孩子 sum
+            sum[i] = sum[i * 2] + sum[i * 2 + 1];
+        }
+    }
+
+    // 查询第 k 大的数（k 从 1 开始计数）
+    // 例如第 1 大的数就是最大的数，第 2 大就是第二大的数
+    int kth(int k) {
+        int i = 1;               // 从根节点开始往下走
+        while (i < n) {          // 没走到叶子就继续
+            // 右子树代表值更大的一半
+            // 如果右子树里的数的个数 >= k，说明第 k 大在右子树里
+            if (cnt[i * 2 + 1] >= k) {
+                i = i * 2 + 1;   // 往右子树走，k 不变
+            } else {
+                // 右子树不够 k 个，第 k 大在左子树里
+                // 需要减去右子树的个数，换成在左子树里找第 (k - 右子树个数) 大
+                k -= cnt[i * 2 + 1];
+                i = i * 2;
+            }
+        }
+        // 走到叶子了，i - n 就是真实的数值
+        return i - n;
+    }
+
+    // 查询前 k 大的数的总和
+    // 和 kth 的思路完全一样，多了沿途把整棵右子树的总和累加起来
+    ll sum_topk(int k) {
+        if (k <= 0) return 0;
+        if (k >= cnt[1]) return sum[1]; // 如果 k 超过了总数，直接返回全体总和
+
+        int i = 1;
+        ll res = 0;
+        while (i < n) {
+            if (cnt[i * 2 + 1] >= k) {
+                // 第 k 大在右子树里，继续往下走
+                i = i * 2 + 1;
+            } else {
+                // 右子树全部属于前 k 大，先加上右子树的总和
+                res += sum[i * 2 + 1];
+                // 右子树里的数已经统计完了，减去它们，去左子树找剩下的
+                k -= cnt[i * 2 + 1];
+                i = i * 2;
+            }
+        }
+        // 最后走到叶子，剩下的 k 个都是同一个数值 (i - n)
+        res += (ll)k * (i - n);
+        return res;
+    }
+};
+===== geometry/convex-hull.hpp =====
+#pragma once
+#include <algorithm>
+#include <vector>
+using namespace std;
+
+using ll = long long;
+
+struct Point
+{
+    ll x, y;
+
+    friend Point operator-(Point a, Point b) { return {a.x - b.x, a.y - b.y}; }
+    friend bool operator==(Point a, Point b) { return a.x == b.x && a.y == b.y; }
+    friend bool operator<(Point a, Point b) { return a.x != b.x ? a.x < b.x : a.y < b.y; }
+};
+
+ll cross(Point a, Point b)
+{
+    return a.x * b.y - a.y * b.x;
+}
+
+ll cross(Point o, Point a, Point b)
+{
+    return cross(a - o, b - o);
+}
+
+vector<Point> convex_hull(vector<Point> p)
+{
+    sort(p.begin(), p.end());
+    p.erase(unique(p.begin(), p.end()), p.end());
+    if (p.size() <= 1)
+        return p;
+
+    vector<Point> hull;
+    for (Point x : p)
+    {
+        while (hull.size() >= 2 && cross(hull[hull.size() - 2], hull.back(), x) <= 0)
+            hull.pop_back();
+        hull.push_back(x);
+    }
+    int lower = hull.size();
+    for (int i = (int)p.size() - 2; i >= 0; --i)
+    {
+        while ((int)hull.size() > lower && cross(hull[hull.size() - 2], hull.back(), p[i]) <= 0)
+            hull.pop_back();
+        hull.push_back(p[i]);
+    }
+    hull.pop_back();
+    return hull;
+}
+===== graph/dijkstra.hpp =====
+#pragma once
+#include <functional>
+#include <queue>
+#include <utility>
+#include <vector>
+using namespace std;
+
+using ll = long long;
+using Edge = pair<int, int>;
+
+vector<ll> dijkstra(const vector<vector<Edge>> &g, int s)
+{
+    const ll INF = 0x3f3f3f3f3f3f3f3fLL;
+    vector<ll> dis(g.size(), INF);
+    priority_queue<pair<ll, int>, vector<pair<ll, int>>, greater<>> q;
+    dis[s] = 0;
+    q.emplace(0, s);
+
+    while (!q.empty())
+    {
+        auto [d, u] = q.top();
+        q.pop();
+        if (d != dis[u])
+            continue;
+        for (auto [v, w] : g[u])
+            if (dis[v] > d + w)
+            {
+                dis[v] = d + w;
+                q.emplace(dis[v], v);
+            }
+    }
+    return dis;
+}
+===== graph/dinic.hpp =====
+#pragma once
+#include <algorithm>
+#include <limits>
+#include <queue>
+#include <vector>
+using namespace std;
+
+template <class T>
+struct Dinic
+{
+    struct Edge
+    {
+        int to, rev;
+        T cap;
+    };
+
+    vector<vector<Edge>> g;
+    vector<int> level, cur;
+
+    explicit Dinic(int n) : g(n), level(n), cur(n) {}
+
+    void add_edge(int u, int v, T cap)
+    {
+        g[u].push_back({v, (int)g[v].size(), cap});
+        g[v].push_back({u, (int)g[u].size() - 1, 0});
+    }
+
+    bool bfs(int s, int t)
+    {
+        fill(level.begin(), level.end(), -1);
+        queue<int> q;
+        level[s] = 0;
+        q.push(s);
+        while (!q.empty())
+        {
+            int u = q.front();
+            q.pop();
+            for (const auto &e : g[u])
+                if (e.cap > 0 && level[e.to] == -1)
+                    level[e.to] = level[u] + 1, q.push(e.to);
+        }
+        return level[t] != -1;
+    }
+
+    T dfs(int u, int t, T flow)
+    {
+        if (u == t)
+            return flow;
+        for (int &i = cur[u]; i < (int)g[u].size(); ++i)
+        {
+            Edge &e = g[u][i];
+            if (e.cap <= 0 || level[e.to] != level[u] + 1)
+                continue;
+            T pushed = dfs(e.to, t, min(flow, e.cap));
+            if (pushed > 0)
+            {
+                e.cap -= pushed;
+                g[e.to][e.rev].cap += pushed;
+                return pushed;
+            }
+        }
+        return 0;
+    }
+
+    T max_flow(int s, int t)
+    {
+        T ans = 0, inf = numeric_limits<T>::max();
+        while (bfs(s, t))
+        {
+            fill(cur.begin(), cur.end(), 0);
+            while (T flow = dfs(s, t, inf))
+                ans += flow;
+        }
+        return ans;
+    }
+};
+===== graph/vertex-biconnected-components.hpp =====
+#pragma once
+#include <algorithm>
+#include <stack>
+#include <utility>
+#include <vector>
+using namespace std;
+
+namespace vertex_bcc
+{
+struct Vert;
+
+struct Edge
+{
+    Vert *v;
+    Edge *next;
+};
+
+struct Vert
+{
+    Edge *head = nullptr;
+    int dfn = 0;
+};
+
+struct Graph
+{
+    vector<Vert> verts;
+    vector<Edge> edges;
+
+    Graph(size_t size, const vector<pair<int, int>> &record)
+        : verts(size)
+    {
+        edges.reserve(record.size() * 2);
+        for (auto [uid, vid] : record)
+        {
+            Vert *u = &verts[uid], *v = &verts[vid];
+            u->head = &edges.emplace_back(Edge{v, u->head});
+            v->head = &edges.emplace_back(Edge{u, v->head});
+        }
+    }
+
+    Graph(const Graph &) = delete;
+    Graph &operator=(const Graph &) = delete;
+    Graph(Graph &&) = delete;
+    Graph &operator=(Graph &&) = delete;
+};
+
+struct Tarjan
+{
+    int dfn = 0;
+    stack<Vert *> path;
+    vector<vector<Vert *>> scc;
+
+    int dfs(Vert *u, Vert *p)
+    {
+        int low = u->dfn = ++dfn;
+        path.push(u);
+        for (Edge *e = u->head; e; e = e->next)
+        {
+            if (e->v == p)
+                continue;
+            if (e->v->dfn)
+            {
+                low = min(low, e->v->dfn);
+                continue;
+            }
+
+            int lowv = dfs(e->v, u);
+            low = min(low, lowv);
+            if (lowv >= u->dfn)
+            {
+                auto &component = scc.emplace_back();
+                while (component.empty() || component.back() != e->v)
+                {
+                    component.push_back(path.top());
+                    path.pop();
+                }
+                component.push_back(u);
+            }
+        }
+        if (!u->head)
+            scc.push_back({u});
+        return low;
+    }
+
+    const vector<vector<Vert *>> &find_components(Graph &graph)
+    {
+        dfn = 0;
+        path = {};
+        scc.clear();
+        for (Vert &v : graph.verts)
+            v.dfn = 0;
+
+        for (Vert &v : graph.verts)
+            if (!v.dfn)
+            {
+                dfs(&v, nullptr);
+                path.pop();
+            }
+        return scc;
+    }
+};
+} // namespace vertex_bcc
+===== math/modint.hpp =====
+#pragma once
+#include <iostream>
+using namespace std;
+
+template <int MOD>
+struct ModInt
+{
+    int val;
+
+    ModInt(long long x = 0) : val((x % MOD + MOD) % MOD) {}
+
+    ModInt &operator+=(const ModInt &rhs)
+    {
+        if ((val += rhs.val) >= MOD)
+            val -= MOD;
+        return *this;
+    }
+
+    ModInt &operator-=(const ModInt &rhs)
+    {
+        if ((val -= rhs.val) < 0)
+            val += MOD;
+        return *this;
+    }
+
+    ModInt &operator*=(const ModInt &rhs)
+    {
+        val = (long long)val * rhs.val % MOD;
+        return *this;
+    }
+
+    friend ModInt operator+(ModInt lhs, const ModInt &rhs) { return lhs += rhs; }
+    friend ModInt operator-(ModInt lhs, const ModInt &rhs) { return lhs -= rhs; }
+    friend ModInt operator*(ModInt lhs, const ModInt &rhs) { return lhs *= rhs; }
+
+    ModInt pow(long long n) const
+    {
+        ModInt x = *this, ans = 1;
+        for (; n; n >>= 1, x *= x)
+            if (n & 1)
+                ans *= x;
+        return ans;
+    }
+
+    ModInt inv() const { return pow(MOD - 2); }
+    ModInt &operator/=(const ModInt &rhs) { return *this *= rhs.inv(); }
+    friend ModInt operator/(ModInt lhs, const ModInt &rhs) { return lhs /= rhs; }
+    friend ostream &operator<<(ostream &out, const ModInt &x) { return out << x.val; }
+};
+===== math/xor-prefix.md =====
+记  
+$$\text{pref}_i = 1 \oplus 2 \oplus \cdots \oplus i$$
+
+则有
+$$\text{pref}_i = 
+\begin{cases} 
+i, & \text{若 } i \bmod 4 = 0 \\ 
+1, & \text{若 } i \bmod 4 = 1 \\ 
+i + 1, & \text{若 } i \bmod 4 = 2 \\ 
+0, & \text{若 } i \bmod 4 = 3 
+\end{cases}$$
+
+===== string/prefix-function.hpp =====
+#pragma once
+#include <string>
+#include <vector>
+using namespace std;
+
+vector<int> prefix_function(const string &s)
+{
+    vector<int> pi(s.size());
+    for (int i = 1; i < (int)s.size(); ++i)
+    {
+        int j = pi[i - 1];
+        while (j && s[i] != s[j])
+            j = pi[j - 1];
+        if (s[i] == s[j])
+            ++j;
+        pi[i] = j;
+    }
+    return pi;
+}
+===== template.cpp =====
+#include <algorithm>
+#include <iostream>
+#include <string>
+#include <utility>
+#include <vector>
+using namespace std;
+
+#define rep(i, begin, end) for (int i = (int)(begin), i##ed = (int)(end); i < i##ed; ++i)
+#define all(v) (v).begin(), (v).end()
+#define len(v) (int)(v).size()
+
+using ll = long long;
+using pii = pair<int, int>;
+using vi = vector<int>;
+using vvi = vector<vi>;
+
+const int INF = 0x3f3f3f3f;
+const ll LINF = 0x3f3f3f3f3f3f3f3fLL;
+
+void solve(void)
+{
+}
+
+int main(void)
+{
+    cin.tie(nullptr)->sync_with_stdio(false);
+
+    int T = 1;
+    // cin >> T;
+    while (T--)
+        solve();
+    return 0;
+}
+===== tests/smoke.cpp =====
+#include "../data-structure/dsu.hpp"
+#include "../data-structure/fenwick.hpp"
+#include "../data-structure/segment-tree.hpp"
+#include "../geometry/convex-hull.hpp"
+#include "../graph/dijkstra.hpp"
+#include "../graph/dinic.hpp"
+#include "../graph/vertex-biconnected-components.hpp"
+#include "../math/modint.hpp"
+#include "../string/prefix-function.hpp"
+#include <cassert>
+
+int main(void)
+{
+    DSU dsu(4);
+    assert(dsu.merge(0, 1));
+    assert(dsu.same(0, 1));
+
+    Fenwick<int> bit(5);
+    bit.add(1, 2), bit.add(3, 4);
+    assert(bit.sum(1, 3) == 6);
+    assert(bit.lower_bound(3) == 3);
+
+    SegmentTree<int> seg(4, 0);
+    seg.set(0, 2), seg.set(2, 4);
+    assert(seg.query(0, 3) == 6);
+
+    vector<vector<Edge>> g(3);
+    g[0].push_back({1, 2});
+    g[1].push_back({2, 3});
+    assert(dijkstra(g, 0)[2] == 5);
+
+    Dinic<int> flow(4);
+    flow.add_edge(0, 1, 2);
+    flow.add_edge(0, 2, 1);
+    flow.add_edge(1, 3, 2);
+    flow.add_edge(2, 3, 1);
+    assert(flow.max_flow(0, 3) == 3);
+
+    vector<pair<int, int>> records{{0, 1}, {1, 2}, {2, 0},
+                                   {1, 3}, {3, 4}, {4, 1}};
+    vertex_bcc::Graph bcc_graph(6, records);
+    vertex_bcc::Tarjan tarjan;
+    vector<vector<int>> components;
+    for (const auto &component : tarjan.find_components(bcc_graph))
+    {
+        vector<int> ids;
+        for (const auto *v : component)
+            ids.push_back(v - bcc_graph.verts.data());
+        sort(ids.begin(), ids.end());
+        components.push_back(move(ids));
+    }
+    sort(components.begin(), components.end());
+    assert((components == vector<vector<int>>{{0, 1, 2}, {1, 3, 4}, {5}}));
+
+    using Mint = ModInt<1000000007>;
+    assert(Mint(2).pow(10).val == 1024);
+    assert((Mint(6) / Mint(2)).val == 3);
+
+    assert((prefix_function("ababa") == vector<int>{0, 0, 1, 2, 3}));
+
+    vector<Point> points{{0, 0}, {1, 0}, {1, 1}, {0, 1}, {0, 0}};
+    assert(convex_hull(points).size() == 4);
+    return 0;
+}
+===== tests/weighted-segment-tree.cpp =====
+#include "../data-structure/weighted-segment-tree.hpp"
+#include <cassert>
+#include <algorithm>
+#include <cstdlib>
+#include <ctime>
+#include <functional>
+#include <iostream>
+#include <iterator>
+#include <set>
+using namespace std;
+using ll = long long;
+
+// 暴力数据结构：用 multiset 模拟
+struct brute {
+    multiset<int, greater<int>> s; // 从大到小排序
+    
+    void ins(int x, int val = 1) {
+        if (val == 1) s.insert(x);
+        else s.erase(s.find(x));
+    }
+    
+    int kth(int k) {
+        auto it = s.begin();
+        advance(it, k - 1);
+        return *it;
+    }
+    
+    ll sum_topk(int k) {
+        ll res = 0;
+        auto it = s.begin();
+        for (int i = 0; i < k && it != s.end(); i++, ++it)
+            res += *it;
+        return res;
+    }
+};
+
+int main() {
+    const int N = 2000;
+    const int V = 1000;    // 值域大小
+    const int R = 1024;    // w_sgt 的 n（大于 V 的 2 的幂）
+
+    srand(time(0));
+
+    for (int round = 0; round < 500; round++) {
+        w_sgt s(R);
+        brute b;
+        int tot = 0;
+
+        for (int op = 0; op < N; op++) {
+            int type = rand() % 10;
+
+            if (tot == 0 || type < 7) {
+                // 插入
+                int x = rand() % V;
+                s.ins(x);
+                b.ins(x);
+                tot++;
+            } else if (type < 9) {
+                // 删除（随机删一个存在的数）
+                if (tot > 0) {
+                    // 从暴力里随机取一个存在的值
+                    int idx = rand() % tot;
+                    auto it = b.s.begin();
+                    advance(it, idx);
+                    int x = *it;
+                    s.ins(x, -1);
+                    b.ins(x, -1);
+                    tot--;
+                }
+            } else {
+                // 查询
+                if (tot > 0) {
+                    int k = rand() % tot + 1;
+
+                    int got_k = s.kth(k);
+                    int exp_k = b.kth(k);
+                    if (got_k != exp_k) {
+                        cerr << "Round " << round << " op " << op << ": kth(" << k << ") "
+                             << "got " << got_k << " expected " << exp_k << endl;
+                        return 1;
+                    }
+
+                    ll got_s = s.sum_topk(k);
+                    ll exp_s = b.sum_topk(k);
+                    if (got_s != exp_s) {
+                        cerr << "Round " << round << " op " << op << ": sum_topk(" << k << ") "
+                             << "got " << got_s << " expected " << exp_s << endl;
+                        return 1;
+                    }
+                }
+
+                // 边界测试
+                if (s.sum_topk(0) != 0) {
+                    cerr << "sum_topk(0) != 0" << endl;
+                    return 1;
+                }
+                ll full = s.sum_topk(tot + 100);
+                ll full2 = s.sum_topk(tot);
+                if (full != full2) {
+                    cerr << "sum_topk with k > total mismatch" << endl;
+                    return 1;
+                }
+            }
+        }
+    }
+    cerr << "All duipai passed! (500 rounds, " << N << " ops each)" << endl;
+    return 0;
+}

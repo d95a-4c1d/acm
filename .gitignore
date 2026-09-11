@@ -38,7 +38,9 @@ luogu-problem-creator/pkg/
 .vscode/
 .idea/
 .claude/
-.agents/
+.agents/*
+!.agents/skills/
+!.agents/skills/**
 .DS_Store
 Thumbs.db
 *:Zone.Identifier
