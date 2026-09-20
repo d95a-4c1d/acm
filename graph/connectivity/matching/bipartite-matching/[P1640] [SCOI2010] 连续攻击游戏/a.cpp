@@ -13,6 +13,14 @@ struct Solution
     vector<int> vis, p;
     vector<vector<int>> e;
 
+    Solution()
+    {
+        const int SIZE = MAXN + MAXM;
+        vis.reserve(SIZE);
+        p.reserve(SIZE);
+        e.reserve(SIZE);
+    }
+
     bool dfs(int u)
     {
         for (int v : e[u])
