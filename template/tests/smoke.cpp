@@ -7,6 +7,9 @@
 #include "../graph/vertex-biconnected-components.hpp"
 #include "../math/modint.hpp"
 #include "../string/prefix-function.hpp"
+#include "../string/string-hash.hpp"
+#include "../string/prefix-hash.hpp"
+#include <unordered_map>
 #include <cassert>
 
 int main(void)
@@ -57,6 +60,45 @@ int main(void)
     assert((Mint(6) / Mint(2)).val == 3);
 
     assert((prefix_function("ababa") == vector<int>{0, 0, 1, 2, 3}));
+
+    unordered_map<string, int, StringHash> strings;
+    strings[""] = 1;
+    strings["a"] = 2;
+    strings[string("a\0b", 3)] = 3;
+    strings[string(1, (char)255)] = 4;
+    strings["a"] += 5;
+    strings.rehash(100);
+    assert(strings.size() == 4);
+    assert(strings.at("") == 1 && strings.at("a") == 7);
+    assert(strings.at(string("a\0b", 3)) == 3);
+    assert(strings.at(string(1, (char)255)) == 4);
+    string padded = "!abc!";
+    assert(StringHash{}(string_view(padded).substr(1, 3)) == StringHash{}("abc"));
+
+    PrefixHash prefix("ababa"), other("aba"), empty;
+    assert(prefix.query(0, 3) == prefix.query(2, 5));
+    assert(prefix.query(2, 5) == other.query(0, 3));
+    assert(prefix.query(0, 2) != prefix.query(1, 3));
+    assert(prefix.query(5, 5) == empty.query(0, 0));
+
+    // 对每个子串直接计算多项式，核对区间提取和字节处理。
+    string bytes;
+    for (int c = 0; c < 256; ++c)
+        bytes += (char)c;
+    PrefixHash byte_hash(bytes);
+    for (size_t l = 0; l <= bytes.size(); ++l)
+    {
+        PrefixHash::Hash expected{};
+        for (size_t r = l; ; ++r)
+        {
+            assert(byte_hash.query(l, r) == expected);
+            if (r == bytes.size())
+                break;
+            for (int j = 0; j < 2; ++j)
+                expected[j] = ((uint64_t)expected[j] * PrefixHash::base[j]
+                    + (unsigned char)bytes[r] + 1) % PrefixHash::mod[j];
+        }
+    }
 
     vector<Point> points{{0, 0}, {1, 0}, {1, 1}, {0, 1}, {0, 0}};
     assert(convex_hull(points).size() == 4);

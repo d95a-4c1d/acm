@@ -1,56 +1,97 @@
 #include <iostream>
 #include <vector>
+#include <utility>
 #include <algorithm>
 using namespace std;
+template <typename T>
+using V = vector<T>;
+template <typename T1, typename T2>
+using P = pair<T1, T2>;
 
 struct Tarjan
 {
-    int n;
-    const vector<vector<int>> &e;
-
-    vector<int> sccid;
-
-    vector<bool> vis;
-    vector<int> stack;
-
-    Tarjan(int n, const vector<vector<int>> &e)
-    : n(n), e(e)
-    , sccid(n + 1)
-    , vis(n + 1)
+    V<P<int, int>> rec;
+    void add(int u, int v)
     {
-        stack.reserve(n);
+        rec.push_back({u, v});
     }
 
+    int n, N;
+    V<V<int>> e;
+    void build(int pn)
+    {
+        n = pn, N = n + 1;
+        e.assign(N, {});
+        for (auto [u, v] : rec)
+        {
+            e[u].push_back(v);
+            e[v].push_back(u);
+        }
+        rec.clear();
+    }
+
+    int ts;
+    V<int> dfn, low, ans;
+    void dfs(void)
+    {
+        ts = 0;
+        dfn.assign(N, 0);
+        low.assign(N, 0);
+        ans.clear();
+        for (int u = 1; u <= n; ++u)
+            if (!dfn[u])
+                dfs(u, 0);
+        sort(ans.begin(), ans.end());
+    }
     void dfs(int u, int p)
     {
-        stack.push_back(u);
-        vis[u] = 1;
-        for(int v : e[u])
+        low[u] = dfn[u] = ++ts;
+        bool flag = false;
+        int cnt = 0;
+        for (int v : e[u])
         {
             if (v == p)
                 continue;
 
-            if (!vis[v])
+            if (dfn[v])
+                low[u] = min(low[u], dfn[v]);
+            else
             {
+                ++cnt;
                 dfs(v, u);
-                continue;
+                low[u] = min(low[u], low[v]);
+                if (p != 0 && low[v] >= dfn[u])
+                    flag = true;
             }
-
-            
         }
 
-        stack.pop_back();
+        if (p == 0 && cnt >= 2)
+            flag = true;
+        if (flag)
+            ans.push_back(u);
     }
 
-    vector<int> run(void)
+    V<int> run(void)
     {
-        for (int i = 1; i <= n; ++i)
-            dfs(i, i);
-        return sccid;
+        dfs();
+        return ans;
     }
 };
 
 int main(void)
 {
-    ;
+    int n, m;
+    cin >> n >> m;
+    Tarjan tarjan;
+    for (int i = 1; i <= m; ++i)
+    {
+        int u, v;
+        cin >> u >> v;
+        tarjan.add(u, v);
+    }
+    tarjan.build(n);
+    auto ans = tarjan.run();
+    cout << ans.size() << '\n';
+    for (int it : ans)
+        cout << it << ' ';
 }
