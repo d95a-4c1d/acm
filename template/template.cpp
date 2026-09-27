@@ -29,5 +29,6 @@ int main(void)
     // cin >> T;
     while (T--)
         solve();
+
     return 0;
 }
