@@ -1,174 +1,165 @@
-#include <iostream>
-#include <deque>
-#include <stack>
-#include <vector>
 #include <algorithm>
+#include <array>
+#include <iostream>
 #include <numeric>
-#include <cassert>
-#include <cmath>
-#include <optional>
-#include <memory>
+#include <vector>
 using namespace std;
 using ll = long long;
-template <typename T>
-using V = vector<T>;
-template <typename T1, typename T2>
-using P = pair<T1, T2>;
-template <typename T>
-using Opt = optional<T>;
 
-const ll LIM = 1e18;
-
-ll gcd(ll a, ll b) { return b ? gcd(b, a % b) : a; }
+ll fast_gcd(ll a, ll b)
+{
+    if (a == b || b == 0) return a;
+    if (a == 0 || b == 1) return b;
+    if (a == 1) return 1;
+    return gcd(a, b);
+}
 
 struct Node
 {
     ll g;
-    shared_ptr<Node> ls, rs;
-    Node() : g(0), ls(nullptr), rs(nullptr) {}
-    void pull(void)
-    {
-        if (!ls && !rs)
-            return;
-        if (ls && rs)
-            g = gcd(ls->g, rs->g);
-        if (!ls)
-            g = rs->g;
-        if (!rs)
-            g = ls->g;
-    }
+    int ls, rs;
 };
 
 class Tree
 {
-    ll l, r;
-    shared_ptr<Node> root;
-
-    void ins(shared_ptr<Node> &o, ll l, ll r, ll val)
+    // Outer segment tree is indexed by position; inner trees by compressed value.
+    int base = 1;
+    vector<int> roots;
+    vector<ll> maximum, values;
+    vector<Node> pool;
+    struct Roots
     {
-        if (!o)
-            o = make_shared<Node>();
+        array<int, 64> ids;
+        int size = 0;
+        ll g = 0;
+        void add(int id, const vector<Node> &pool)
+        {
+            if (!id) return;
+            ids[size++] = id;
+            g = fast_gcd(g, pool[id].g);
+        }
+    };
+
+    int alloc(ll g, int ls = 0, int rs = 0)
+    {
+        int id = pool.size();
+        pool.push_back({g, ls, rs});
+        return id;
+    }
+
+    int singleton(int l, int r, int pos)
+    {
+        if (l == r) return alloc(values[pos]);
+        int mid = (l + r) / 2;
+        int ls = 0, rs = 0;
+        if (pos <= mid) ls = singleton(l, mid, pos);
+        else rs = singleton(mid + 1, r, pos);
+        return alloc(values[pos], ls, rs);
+    }
+
+    // Preserve children: only overlapping parts need new nodes.
+    int merge(int p, int q, int l, int r)
+    {
+        if (!p || !q) return p | q;
+        if (p == q || l == r) return p;
+        int mid = (l + r) / 2;
+        int ls = merge(pool[p].ls, pool[q].ls, l, mid);
+        int rs = merge(pool[p].rs, pool[q].rs, mid + 1, r);
+        return alloc(fast_gcd(pool[p].g, pool[q].g), ls, rs);
+    }
+
+    // Traverse all query roots together, without constructing a merged tree.
+    // outside is the GCD of values outside the current value interval.
+    void search(const Roots &cur, int l, int r, ll outside,
+                ll &prefix, ll &answer) const
+    {
+        if (!cur.size || fast_gcd(prefix, cur.g) == prefix) return;
         if (l == r)
-            return o->g = val, void();
-        ll mid = midpoint(l, r);
-        if (val <= mid)
-            ins(o->ls, l, mid, val);
-        else
-            ins(o->rs, mid + 1, r, val);
-        o->pull();
-    }
-
-    ll qry(const shared_ptr<Node> &o, ll l, ll r, ll ql, ll qr)
-    {
-        if (!o || qr < l || r < ql)
-            return 0;
-        if (ql <= l && r <= qr)
-            return o->g;
-        ll mid = midpoint(l, r);
-        return gcd(qry(o->ls, l, mid, ql, qr), qry(o->rs, mid + 1, r, ql, qr));
-    }
-
-    optional<ll> nxt(const shared_ptr<Node> &o, ll l, ll r, ll x)
-    {
-        if (!o || gcd(o->g, x) == x)
-            return nullopt;
-        if (l == r)
-            return l;
-        ll mid = midpoint(l, r);
-        if (auto res = nxt(o->ls, l, mid, x))
-            return res;
-        return nxt(o->rs, mid + 1, r, x);
-    }
-
-    shared_ptr<Node> mygr(const shared_ptr<Node> &p, const shared_ptr<Node> &q, ll l, ll r)
-    {
-        if (!p)
-            return q;
-        if (!q)
-            return p;
-        if (p == q || l == r)
-            return p;
-        auto o = make_shared<Node>();
-        ll mid = midpoint(l, r);
-        o->g = gcd(p->g, q->g);
-        o->ls = mygr(p->ls, q->ls, l, mid);
-        o->rs = mygr(p->rs, q->rs, mid + 1, r);
-        return o;
+        {
+            answer = max(answer, values[l] + outside);
+            prefix = fast_gcd(prefix, values[l]);
+            return;
+        }
+        Roots left, right;
+        for (int i = 0; i < cur.size; ++i)
+        {
+            const Node &o = pool[cur.ids[i]];
+            left.add(o.ls, pool);
+            right.add(o.rs, pool);
+        }
+        int mid = (l + r) / 2;
+        search(left, l, mid, fast_gcd(outside, right.g), prefix, answer);
+        search(right, mid + 1, r, fast_gcd(outside, left.g), prefix, answer);
     }
 
 public:
-    Tree() : l(1), r(LIM), root(nullptr) {}
-    Tree(const Tree &lhs, const Tree &rhs) : l(lhs.l), r(lhs.r),
-                                             root(mygr(lhs.root, rhs.root, l, r)) {}
-
-    void ins(ll val) { ins(root, l, r, val); }
-    Opt<ll> nxt(ll x) { return nxt(root, l, r, x); }
-    ll qry(ll ql, ll qr) { return qry(root, l, r, ql, qr); }
-};
-
-struct Table
-{
-    int n, lgn;
-    V<V<Tree>> f;
-    V<V<ll>> g;
-    Table(int n_, const V<ll> &a) : n(n_), lgn(__lg(n) + 1),
-                                    f(n + 1, V<Tree>(lgn)), g(n + 1, V<ll>(lgn))
+    explicit Tree(const vector<ll> &a) : values(a)
     {
-        for (int i = 1; i <= n; ++i)
+        sort(values.begin(), values.end());
+        values.erase(unique(values.begin(), values.end()), values.end());
+        int m = values.size();
+        while (base < (int)a.size()) base <<= 1;
+        roots.resize(base * 2);
+        maximum.resize(base * 2);
+        pool.reserve(a.size() * (__lg(m) + 2) * 2 + 1);
+        pool.push_back({0, 0, 0});
+        // Equal singleton trees can share all their nodes.
+        vector<int> singletons(m);
+        for (int i = 0; i < (int)a.size(); ++i)
         {
-            f[i][0].ins(a[i]);
-            g[i][0] = a[i];
+            int rank = lower_bound(values.begin(), values.end(), a[i]) - values.begin();
+            if (!singletons[rank]) singletons[rank] = singleton(0, m - 1, rank);
+            roots[base + i] = singletons[rank];
+            maximum[base + i] = a[i];
         }
-        for (int k = 1, len = 1; k < lgn; ++k, len <<= 1)
+        for (int i = base - 1; i; --i)
         {
-            for (int i = 1; i + 2 * len - 1 <= n; ++i)
+            roots[i] = merge(roots[i * 2], roots[i * 2 + 1], 0, m - 1);
+            maximum[i] = max(maximum[i * 2], maximum[i * 2 + 1]);
+        }
+    }
+
+    ll query(int l, int r) const // half-open position interval
+    {
+        Roots cur;
+        ll mx = 0;
+        for (l += base, r += base; l < r; l >>= 1, r >>= 1)
+        {
+            if (l & 1)
             {
-                f[i][k] = Tree(f[i][k - 1], f[i + len][k - 1]);
-                g[i][k] = max(g[i][k - 1], g[i + len][k - 1]);
+                cur.add(roots[l], pool);
+                mx = max(mx, maximum[l++]);
             }
-            for (int i = max(1, n - 2 * len + 2); i <= n; ++i)
-                f[i][k] = f[i][k - 1], g[i][k] = g[i][k - 1];
+            if (r & 1)
+            {
+                --r;
+                cur.add(roots[r], pool);
+                mx = max(mx, maximum[r]);
+            }
         }
-    }
-    Tree qry(int l, int r)
-    {
-        int k = __lg(r - l + 1), len = 1 << k;
-        return Tree(f[l][k], f[r - len + 1][k]);
-    }
-    ll qry_max(int l, int r)
-    {
-        int k = __lg(r - l + 1), len = 1 << k;
-        return max(g[l][k], g[r - len + 1][k]);
+        ll answer = mx + cur.g, prefix = 0;
+        // An effective candidate must decrease the sorted prefix GCD.
+        // Each decrease at least halves a positive GCD.
+        search(cur, 0, (int)values.size() - 1, 0, prefix, answer);
+        return answer;
     }
 };
 
-int main(void)
+int main()
 {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
     int n;
-    if (!(cin >> n))
-        return 0;
-    V<ll> a(n + 1);
-    for (int i = 1; i <= n; ++i)
-        cin >> a[i];
-    Table tb(n, a);
+    if (!(cin >> n)) return 0;
+    vector<ll> a(n);
+    for (ll &x : a) cin >> x;
+    Tree tree(a);
     int q;
     cin >> q;
-    for (int i = 1; i <= q; ++i)
+    while (q--)
     {
         int l, r;
         cin >> l >> r;
-        Tree tr = tb.qry(l, r);
-        ll ans = 0;
-        ll prefix_gcd = 0;
-        for (Opt<ll> x = tr.nxt(prefix_gcd); x; x = tr.nxt(prefix_gcd))
-        {
-            ll v = x.value();
-            prefix_gcd = gcd(prefix_gcd, v);
-            ans = max(ans, v + gcd(tr.qry(1, v - 1), tr.qry(v + 1, LIM)));
-        }
-        ans = max(ans, tr.qry(1, LIM) + tb.qry_max(l, r));
-        cout << ans << '\n';
+        cout << tree.query(l - 1, r) << '\n';
     }
 }
