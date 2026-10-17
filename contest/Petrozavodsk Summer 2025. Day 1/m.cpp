@@ -6,17 +6,17 @@
 #include <numeric>
 #include <cassert>
 #include <cmath>
+#include <optional>
 using namespace std;
 using ll = long long;
 template <typename T>
 using V = vector<T>;
 template <typename T1, typename T2>
 using P = pair<T1, T2>;
+template <typename T>
+using Opt = optional<T>;
 
-#define all(x) x.begin(), x.end()
-#define SMOKE
-
-static const ll LIM = 1e18;
+const ll LIM = 1e18;
 
 ll gcd(ll a, ll b) { return b ? gcd(b, a % b) : a; }
 
@@ -38,51 +38,34 @@ struct Node
     }
 };
 
-class NPool
-{
-    deque<Node> pool;
-    stack<Node *> trash;
-public:
-    Node *alloc(void)
-    {
-        if (!trash.empty())
-        {
-            Node *p = trash.top();
-            trash.pop();
-            return p;
-        }
-        pool.push_back(Node());
-        return &pool.back();
-    }
-    void release(Node *p)
-    {
-        trash.push(p);
-    }
-} pool;
-
 class NPipe
 {
     V<Node *> tmp;
+
 public:
+    NPipe() = default;
+    NPipe(const NPipe &) = delete;
+    NPipe(NPipe &&o) : tmp(std::move(o.tmp)) {}
     Node *alloc(void)
     {
-        tmp.push_back(pool.alloc());
+        tmp.push_back(new Node());
         return tmp.back();
     }
-    ~NPipe()
+    void clear()
     {
         for (Node *p : tmp)
-            pool.release(p);
+            delete p;
+        tmp.clear();
     }
+    ~NPipe() { clear(); }
 };
 
-struct Tree
+class Tree
 {
     NPipe pipe;
-    Node *root;
     ll l, r;
-    Tree() : root(nullptr), l(1), r(LIM) {}
-    Tree(Node *p, ll l_, ll r_) : root(p), l(l_), r(r_) {}
+    Node *root;
+
     void ins(Node *&o, ll l, ll r, ll val)
     {
         if (!o)
@@ -106,7 +89,19 @@ struct Tree
         return gcd(qry(o->ls, l, mid, ql, qr), qry(o->rs, mid + 1, r, ql, qr));
     }
 
-    Node *merge(Node *p, Node *q, ll l, ll r)
+    optional<ll> nxt(Node *o, ll l, ll r, ll x)
+    {
+        if (!o || gcd(o->g, x) == x)
+            return nullopt;
+        if (l == r)
+            return l;
+        ll mid = midpoint(l, r);
+        if (auto res = nxt(o->ls, l, mid, x))
+            return res;
+        return nxt(o->rs, mid + 1, r, x);
+    }
+
+    Node *mygr(Node *p, Node *q, ll l, ll r)
     {
         if (!p)
             return q;
@@ -115,43 +110,85 @@ struct Tree
         Node *o = pipe.alloc();
         ll mid = midpoint(l, r);
         o->g = gcd(p->g, q->g);
-        o->ls = merge(p->ls, q->ls, l, mid);
-        o->rs = merge(p->rs, q->rs, mid + 1, r);
+        o->ls = mygr(p->ls, q->ls, l, mid);
+        o->rs = mygr(p->rs, q->rs, mid + 1, r);
         return o;
     }
 
+public:
+    Tree() : l(1), r(LIM), root(nullptr) {}
+    Tree(Tree &&tr) : pipe(move(tr.pipe)), l(tr.l), r(tr.r), root(tr.root) {}
+    Tree(const Tree &tr) { *this = tr; }
+    Tree &operator=(const Tree &tr)
+    {
+        pipe.clear();
+        root = tr.root;
+        l = tr.l, r = tr.r;
+        return *this;
+    }
+    Tree(const Tree &lhs, const Tree &rhs) : pipe(), l(lhs.l), r(lhs.r),
+                                             root(mygr(lhs.root, rhs.root, l, r)) {}
+
     void ins(ll val) { ins(root, l, r, val); }
+    Opt<ll> nxt(ll x) { return nxt(root, l, r, x); }
     ll qry(ll ql, ll qr) { return qry(root, l, r, ql, qr); }
 };
-
-Tree merge(const Tree &lhs, const Tree &rhs)
-{
-    return Tree{merge(lhs.root, rhs.root, lhs.l, rhs.r), lhs.l, lhs.r};
-}
 
 struct Table
 {
     int n, lgn;
     V<V<Tree>> f;
-    Table(int n_, const V<ll> &a) : n(n_), lgn(__lg(n) + 1), f(n + 1, V<Tree>(lgn))
+    V<V<ll>> g;
+    Table(int n_, const V<ll> &a) : n(n_), lgn(__lg(n) + 1),
+                                    f(n + 1, V<Tree>(lgn)), g(n + 1, V<ll>(lgn))
     {
         for (int i = 1; i <= n; ++i)
             f[i][0].ins(a[i]);
         for (int k = 1, len = 1; k < lgn; ++k, len <<= 1)
         {
             for (int i = 1; i + len - 1 <= n; ++i)
-                f[i][k] = merge(f[i][k - 1], f[i + len - 1][k - 1]);
+            {
+                f[i][k] = move(Tree(f[i][k - 1], f[i + len - 1][k - 1]));
+                g[i][k] = max(g[i][k - 1], g[i + len - 1][k - 1]);
+            }
             for (int i = n - len + 1; i <= n; ++i)
-                f[i][k] = f[i][k - 1];
+                f[i][k] = f[i][k - 1], g[i][k] = g[i][k - 1];
         }
     }
     Tree qry(int l, int r)
     {
         int k = __lg(r - l + 1), len = 1 << k;
-        return merge(f[l][k], f[r - len + 1][k]);
+        return Tree(f[l][k], f[r - len + 1][k]);
+    }
+    ll qry_max(int l, int r)
+    {
+        int k = __lg(r - l + 1), len = 1 << k;
+        return max(g[l][k], g[r - len + 1][k]);
     }
 };
 
 int main(void)
 {
+    int n;
+    cin >> n;
+    V<ll> a(n + 1);
+    for (int i = 1; i <= n; ++i)
+        cin >> a[i];
+    Table tb(n, a);
+    int q;
+    cin >> q;
+    for (int i = 1; i <= q; ++i)
+    {
+        int l, r;
+        cin >> l >> r;
+        Tree tr = tb.qry(l, r);
+        ll ans = 0;
+        for (Opt<ll> x = 0; x; x = tr.nxt(x.value()))
+        {
+            ll v = x.value();
+            ans = max(ans, v + gcd(tr.qry(1, v - 1), tr.qry(v + 1, LIM)));
+        }
+        ans = max(ans, tr.qry(1, LIM) + tb.qry_max(l, r));
+        cout << ans << '\n';
+    }
 }
