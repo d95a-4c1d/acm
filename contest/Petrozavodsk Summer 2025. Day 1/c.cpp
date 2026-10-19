@@ -1,71 +1,29 @@
 #include <iostream>
-#include <tuple>
-#include <queue>
-#include <vector>
-#include <map>
 #include <unordered_map>
+#include <algorithm>
 using namespace std;
-template <typename T1, typename T2>
-using P = pair<T1, T2>;
-template <typename T>
-using V = vector<T>;
 
-const int LIM = 1e8 + 5;
 const int INF = 0x3f3f3f3f;
 
-bool vis[LIM];
-int pri[LIM], cnt;
-void euler(int c)
+void sort_int(int &a, int &b, int &c)
 {
-    for (int i = 2; i <= c; ++i)
-    {
-        if (!vis[i])
-            pri[cnt++] = i;
-        for (int j = 0; j < cnt; ++j)
-        {
-            int p = pri[j];
-            if (i * p > c)
-                break;
-            vis[i * p] = true;
-            if (i % p == 0)
-                break;
-        }
-    }
-};
+    int arr[3] = {a, b, c};
+    sort(arr, arr + 3);
+    a = arr[0], b = arr[1], c = arr[2];
+}
 
-int best;
-
-void dfs(int pre, int a, int b, int c)
+int ed(int x, int n)
 {
-    if (pre > best)
-        return;
-    if (a + b + c == 0)
-    {
-        best = min(best, pre);
-        return;
-    }
-    for (int j = 0; j < cnt; ++j)
-    {
-        int p = pri[j];
-        int cur = a % p + b % p + c % p;
-        dfs(pre + cur, a / p, b / p, c / p);
-        if (p > max(max(a, b), c))
-            break;
-    }
+    return x <= n ? n / (n / x) : INF;
+}
+int cost(int x, int a, int b, int c)
+{
+    return a + b + c - x * (a / x + b / x + c / x);
 }
 
 struct Vert
 {
     int a, b, c;
-};
-
-struct VertCmp
-{
-    bool operator()(const std::pair<int, Vert> &a,
-                    const std::pair<int, Vert> &b) const
-    {
-        return a.first > b.first;
-    }
 };
 
 struct VertEqual
@@ -81,65 +39,64 @@ struct VertHash
     size_t operator()(const Vert &u) const noexcept
     {
         using ull = unsigned long long;
-        using uint = unsigned int;
-        ull h = ((ull)(uint)u.a << 27) | (uint)u.b;
-        h = h * 0x9E3779B97F4A7C15ULL + (uint)u.c;
+        using UInt = unsigned int;
+        ull h = ((ull)(UInt)u.a << 27) | (UInt)u.b;
+        h = h * 0x9E3779B97F4A7C15ULL + (UInt)u.c;
         h ^= h >> 32;
         return (size_t)h;
     }
 };
 
-void dijkstra(int a, int b, int c)
+unordered_map<Vert, int, VertHash, VertEqual> cache;
+int dfs(int lim, int a, int b, int c)
 {
-    using PQueue = priority_queue<P<int, Vert>, V<P<int, Vert>>, VertCmp>;
-
-    PQueue pq;
-    unordered_map<Vert, int, VertHash, VertEqual> dis;
-    unordered_map<Vert, bool, VertHash, VertEqual> vis;
-
-    Vert s = {a, b, c};
-    pq.push({0, s});
-    dis[s] = 0;
-    while (pq.top().first <= best && !pq.empty())
+    if (a + b + c == 0)
+        return 0;
+    // Each nonzero number needs at least one unit before it reaches zero.
+    int lower = (a != 0) + (b != 0) + (c != 0);
+    if (lim <= lower)
+        return lim;
+    sort_int(a, b, c);
+    Vert u{a, b, c};
+    auto it = cache.find(u);
+    // Nonnegative cache entries are exact; negative entries encode lower bounds.
+    if (it != cache.end())
     {
-        auto [d, u] = pq.top();
-        pq.pop();
-        auto [a, b, c] = u;
-        if (a + b + c == 0)
-        {
-            best = min(best, d);
-            continue;
-        }
-        auto it = vis.find(u);
-        if (it != vis.end())
-            continue;
-        vis[u] = true;
-        d = dis[u];
-        for (int j = 0; j < cnt; ++j)
-        {
-            int p = pri[j];
-            int w = a % p + b % p + c % p;
-            Vert v = {a / p, b / p, c / p};
-
-            auto it = dis.find(v);
-            if (it == dis.end() || dis[u] + w < it->second)
-            {
-                dis[v] = d + w;
-                pq.push({d + w, v});
-            }
-            if (p > max(max(a, b), c))
-                break;
-        }
+        if (it->second >= 0) return min(lim, it->second);
+        if (-it->second >= lim) return lim;
     }
+    int ans = min(lim, __builtin_popcount((unsigned)a) +
+                       __builtin_popcount((unsigned)b) +
+                       __builtin_popcount((unsigned)c));
+    // In each quotient block, the right endpoint minimizes remainder cost.
+    // Composite radices are safe: splitting r = p*q only reduces the cost.
+    for (int l = 2, r; ans > lower; l = r + 1)
+    {
+        int ra = ed(l, a), rb = ed(l, b), rc = ed(l, c);
+        r = min(min(ra, rb), rc);
+
+        int cur = cost(r, a, b, c);
+        int child_lower = (a >= r) + (b >= r) + (c >= r);
+        if (cur + child_lower >= ans)
+        {
+            if (c < r) break;
+            continue;
+        }
+        int res = dfs(ans - cur, a / r, b / r, c / r);
+        ans = min(ans, cur + res);
+        if (c < r)
+            break;
+    }
+    // A failed bounded search still proves a reusable lower bound.
+    cache[u] = ans < lim ? ans : -lim;
+    return ans;
 }
 
 int main(void)
 {
     int a, b, c;
     cin >> a >> b >> c;
-    euler(c);
-    best = INF;
-    // dfs(0, a, b, c);
-    dijkstra(a, b, c);
+    int best = dfs(INF, a, b, c);
     cout << best << '\n';
+    return 0;
 }
