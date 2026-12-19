@@ -1,0 +1,389 @@
+{
+  "totalCount": 10,
+  "totalpages": 1,
+  "page": 1,
+  "data": [
+    {
+      "acceptSubmit": 8672,
+      "category": 5,
+      "categoryName": "字符串处理",
+      "creatorId": "admin",
+      "difficulty": 4,
+      "id": 4,
+      "ignoreCase": false,
+      "ignoreEmptyLine": false,
+      "ignoreLineLeadingAndTailingSpace": false,
+      "mainProgram": [],
+      "mainProgramName": "",
+      "memoryLimit": 100,
+      "orderId": 0,
+      "points": 0,
+      "reserveOneSpaceBetweenData": false,
+      "solutionType": 0,
+      "tags": [
+        {
+          "id": 10,
+          "name": "指针"
+        },
+        {
+          "id": 9,
+          "name": "字符串"
+        },
+        {
+          "id": 8,
+          "name": "二维数组"
+        },
+        {
+          "id": 7,
+          "name": "一维数组"
+        },
+        {
+          "id": 6,
+          "name": "排序"
+        },
+        {
+          "id": 3,
+          "name": "循环"
+        },
+        {
+          "id": 2,
+          "name": "分支"
+        }
+      ],
+      "text": [],
+      "textType": "",
+      "timeLimit": 1,
+      "title": "命令行选项",
+      "totalSubmit": 20589,
+      "visibleForAll": false,
+      "userAcceptCount": 0
+    },
+    {
+      "acceptSubmit": 15899,
+      "category": 5,
+      "categoryName": "字符串处理",
+      "creatorId": "admin",
+      "difficulty": 3,
+      "id": 73,
+      "ignoreCase": false,
+      "ignoreEmptyLine": false,
+      "ignoreLineLeadingAndTailingSpace": false,
+      "mainProgram": [],
+      "mainProgramName": "",
+      "memoryLimit": 100,
+      "orderId": 1,
+      "points": 0,
+      "reserveOneSpaceBetweenData": false,
+      "solutionType": 0,
+      "tags": [
+        {
+          "id": 2,
+          "name": "分支"
+        },
+        {
+          "id": 3,
+          "name": "循环"
+        },
+        {
+          "id": 9,
+          "name": "字符串"
+        }
+      ],
+      "text": [],
+      "textType": "",
+      "timeLimit": 1,
+      "title": "字符串压缩",
+      "totalSubmit": 39267,
+      "visibleForAll": false,
+      "userAcceptCount": 0
+    },
+    {
+      "acceptSubmit": 12198,
+      "category": 5,
+      "categoryName": "字符串处理",
+      "creatorId": "admin",
+      "difficulty": 4,
+      "id": 74,
+      "ignoreCase": false,
+      "ignoreEmptyLine": false,
+      "ignoreLineLeadingAndTailingSpace": false,
+      "mainProgram": [],
+      "mainProgramName": "",
+      "memoryLimit": 100,
+      "orderId": 2,
+      "points": 0,
+      "reserveOneSpaceBetweenData": false,
+      "solutionType": 0,
+      "tags": [
+        {
+          "id": 2,
+          "name": "分支"
+        },
+        {
+          "id": 3,
+          "name": "循环"
+        },
+        {
+          "id": 9,
+          "name": "字符串"
+        }
+      ],
+      "text": [],
+      "textType": "",
+      "timeLimit": 1,
+      "title": "括号匹配",
+      "totalSubmit": 24244,
+      "visibleForAll": false,
+      "userAcceptCount": 0
+    },
+    {
+      "acceptSubmit": 15075,
+      "category": 5,
+      "categoryName": "字符串处理",
+      "creatorId": "admin",
+      "difficulty": 2,
+      "id": 80,
+      "ignoreCase": false,
+      "ignoreEmptyLine": false,
+      "ignoreLineLeadingAndTailingSpace": false,
+      "mainProgram": [],
+      "mainProgramName": "",
+      "memoryLimit": 100,
+      "orderId": 3,
+      "points": 0,
+      "reserveOneSpaceBetweenData": false,
+      "solutionType": 0,
+      "tags": [
+        {
+          "id": 9,
+          "name": "字符串"
+        },
+        {
+          "id": 3,
+          "name": "循环"
+        }
+      ],
+      "text": [],
+      "textType": "",
+      "timeLimit": 1,
+      "title": "字符统计",
+      "totalSubmit": 25886,
+      "visibleForAll": false,
+      "userAcceptCount": 0
+    },
+    {
+      "acceptSubmit": 11300,
+      "category": 5,
+      "categoryName": "字符串处理",
+      "creatorId": "admin",
+      "difficulty": 4,
+      "id": 81,
+      "ignoreCase": false,
+      "ignoreEmptyLine": false,
+      "ignoreLineLeadingAndTailingSpace": false,
+      "mainProgram": [],
+      "mainProgramName": "",
+      "memoryLimit": 100,
+      "orderId": 4,
+      "points": 0,
+      "reserveOneSpaceBetweenData": false,
+      "solutionType": 0,
+      "tags": [
+        {
+          "id": 9,
+          "name": "字符串"
+        },
+        {
+          "id": 3,
+          "name": "循环"
+        }
+      ],
+      "text": [],
+      "textType": "",
+      "timeLimit": 1,
+      "title": "字符串查找",
+      "totalSubmit": 30490,
+      "visibleForAll": false,
+      "userAcceptCount": 0
+    },
+    {
+      "acceptSubmit": 11151,
+      "category": 5,
+      "categoryName": "字符串处理",
+      "creatorId": "admin",
+      "difficulty": 2,
+      "id": 109,
+      "ignoreCase": false,
+      "ignoreEmptyLine": false,
+      "ignoreLineLeadingAndTailingSpace": false,
+      "mainProgram": [],
+      "mainProgramName": "",
+      "memoryLimit": 100,
+      "orderId": 5,
+      "points": 0,
+      "reserveOneSpaceBetweenData": false,
+      "solutionType": 0,
+      "tags": [
+        {
+          "id": 9,
+          "name": "字符串"
+        },
+        {
+          "id": 6,
+          "name": "排序"
+        }
+      ],
+      "text": [],
+      "textType": "",
+      "timeLimit": 1,
+      "title": "处理字符串",
+      "totalSubmit": 23509,
+      "visibleForAll": false,
+      "userAcceptCount": 0
+    },
+    {
+      "acceptSubmit": 350,
+      "category": 5,
+      "categoryName": "字符串处理",
+      "creatorId": "4590",
+      "difficulty": 5,
+      "id": 547,
+      "ignoreCase": false,
+      "ignoreEmptyLine": false,
+      "ignoreLineLeadingAndTailingSpace": false,
+      "mainProgram": [],
+      "mainProgramName": "",
+      "memoryLimit": 100,
+      "orderId": 6,
+      "points": 0,
+      "reserveOneSpaceBetweenData": false,
+      "solutionType": 0,
+      "tags": [
+        {
+          "id": 9,
+          "name": "字符串"
+        },
+        {
+          "id": 7,
+          "name": "一维数组"
+        }
+      ],
+      "text": [],
+      "textType": "",
+      "timeLimit": 1,
+      "title": "配置文件处理",
+      "totalSubmit": 1907,
+      "visibleForAll": false,
+      "userAcceptCount": 0
+    },
+    {
+      "acceptSubmit": 2473,
+      "category": 5,
+      "categoryName": "字符串处理",
+      "creatorId": "6983",
+      "difficulty": 4,
+      "id": 556,
+      "ignoreCase": false,
+      "ignoreEmptyLine": false,
+      "ignoreLineLeadingAndTailingSpace": false,
+      "mainProgram": [],
+      "mainProgramName": "",
+      "memoryLimit": 256,
+      "orderId": 7,
+      "points": 0,
+      "reserveOneSpaceBetweenData": false,
+      "solutionType": 0,
+      "tags": [
+        {
+          "id": 9,
+          "name": "字符串"
+        },
+        {
+          "id": 8,
+          "name": "二维数组"
+        }
+      ],
+      "text": [],
+      "textType": "",
+      "timeLimit": 1,
+      "title": "连续数字提取",
+      "totalSubmit": 8187,
+      "visibleForAll": false,
+      "userAcceptCount": 0
+    },
+    {
+      "acceptSubmit": 6067,
+      "category": 5,
+      "categoryName": "字符串处理",
+      "creatorId": "5074",
+      "difficulty": 2,
+      "id": 676,
+      "ignoreCase": false,
+      "ignoreEmptyLine": false,
+      "ignoreLineLeadingAndTailingSpace": false,
+      "mainProgram": [],
+      "mainProgramName": "",
+      "memoryLimit": 100,
+      "orderId": 8,
+      "points": 0,
+      "reserveOneSpaceBetweenData": false,
+      "solutionType": 0,
+      "tags": [
+        {
+          "id": 1,
+          "name": "基本计算"
+        },
+        {
+          "id": 3,
+          "name": "循环"
+        },
+        {
+          "id": 9,
+          "name": "字符串"
+        }
+      ],
+      "text": [],
+      "textType": "",
+      "timeLimit": 1,
+      "title": "ROT13加密",
+      "totalSubmit": 11568,
+      "visibleForAll": false,
+      "userAcceptCount": 0
+    },
+    {
+      "acceptSubmit": 6518,
+      "category": 5,
+      "categoryName": "字符串处理",
+      "creatorId": "5074",
+      "difficulty": 1,
+      "id": 685,
+      "ignoreCase": false,
+      "ignoreEmptyLine": false,
+      "ignoreLineLeadingAndTailingSpace": false,
+      "mainProgram": [],
+      "mainProgramName": "",
+      "memoryLimit": 100,
+      "orderId": 9,
+      "points": 0,
+      "reserveOneSpaceBetweenData": false,
+      "solutionType": 0,
+      "tags": [
+        {
+          "id": 9,
+          "name": "字符串"
+        },
+        {
+          "id": 3,
+          "name": "循环"
+        }
+      ],
+      "text": [],
+      "textType": "",
+      "timeLimit": 1,
+      "title": "删除特定字符并排序输出",
+      "totalSubmit": 13852,
+      "visibleForAll": false,
+      "userAcceptCount": 0
+    }
+  ]
+}

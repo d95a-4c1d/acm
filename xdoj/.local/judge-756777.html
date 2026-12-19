@@ -1,0 +1,989 @@
+ 
+
+<!DOCTYPE html>
+
+<html lang="en">
+	<head>
+		<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+		<meta charset="utf-8" />
+		<title>View submission - XDOJ Admin</title>
+
+		<meta name="description" content="overview &amp; stats" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+
+		<!-- bootstrap & fontawesome -->
+		<link rel="stylesheet" href="/xdoj-ssm/assets/css/bootstrap.min.css" />
+		<link rel="stylesheet" href="/xdoj-ssm/assets/font-awesome/4.5.0/css/font-awesome.min.css" />
+
+		<!-- page specific plugin styles -->
+		<link rel="stylesheet" href="/xdoj-ssm/assets/css/jquery-ui.min.css" />
+		<link rel="stylesheet" href="/xdoj-ssm/assets/css/bootstrap-datepicker3.min.css" />
+		<link rel="stylesheet" href="/xdoj-ssm/assets/css/ui.jqgrid.min.css" />
+		<link rel="stylesheet" href="/xdoj-ssm/assets/css/chosen.min.css" />
+		<link rel="stylesheet" href="/xdoj-ssm/assets/css/bootstrap-timepicker.min.css" />
+		<link rel="stylesheet" href="/xdoj-ssm/assets/css/daterangepicker.min.css" />
+		<link rel="stylesheet" href="/xdoj-ssm/assets/css/bootstrap-datetimepicker.min.css" />
+		<link rel="stylesheet" href="/xdoj-ssm/assets/css/bootstrap-colorpicker.min.css" />
+		<link rel="stylesheet" href="/xdoj-ssm/assets/css/prettify.min.css" />
+		
+		<!-- text fonts -->
+		<link rel="stylesheet" href="/xdoj-ssm/assets/css/fonts.googleapis.com.css" />
+
+		<!-- ace styles -->
+		<link rel="stylesheet" href="/xdoj-ssm/assets/css/ace.min.css" class="ace-main-stylesheet" id="main-ace-style" />
+
+		<!--[if lte IE 9]>
+			<link rel="stylesheet" href="assets/css/ace-part2.min.css" class="ace-main-stylesheet" />
+		<![endif]-->
+		<link rel="stylesheet" href="/xdoj-ssm/assets/css/ace-skins.min.css" />
+		<link rel="stylesheet" href="/xdoj-ssm/assets/css/ace-rtl.min.css" />
+
+		<!--[if lte IE 9]>
+		  <link rel="stylesheet" href="assets/css/ace-ie.min.css" />
+		<![endif]-->
+
+		<!-- inline styles related to this page -->
+
+		<!-- ace settings handler -->
+		<script src="/xdoj-ssm/assets/js/ace-extra.min.js"></script>
+
+		<!-- HTML5shiv and Respond.js for IE8 to support HTML5 elements and media queries -->
+
+		<!--[if lte IE 8]>
+		<script src="assets/js/html5shiv.min.js"></script>
+		<script src="assets/js/respond.min.js"></script>
+		<![endif]-->
+	</head>
+
+	<body class="no-skin">
+		
+		<div class="main-container ace-save-state" id="main-container">
+			<script type="text/javascript">
+				try{ace.settings.loadState('main-container')}catch(e){}
+			</script>
+			
+			<div class="main-content">
+				<div class="main-content-inner" id="dialog-content">
+					
+					<div class="page-content">
+						<div class="page-header">
+							<h1>
+								User submission
+								<small>
+									<i class="ace-icon fa fa-angle-double-right"></i>
+									view
+								</small>
+							</h1>
+						</div><!-- /.page-header -->
+						<div class="row">
+							<div class="col-xs-8">
+						
+								<div class="row">
+									<div class="col-xs-12">
+										<div class="widget-box">
+											<div class="widget-header">
+												<h5 class="widget-title">提交信息</h5>
+												<div class="widget-toolbar">
+													<a href="#" data-action="collapse">
+														<i class="ace-icon fa fa-chevron-up"></i>
+													</a>
+												</div>
+											</div>
+											<div class="widget-body">
+												<div class="widget-main">
+													<div class="profile-user-info profile-user-info-striped">
+														<div class="profile-info-row">
+															<div class="profile-info-name"> Contest Id:   </div>
+		
+															<div class="profile-info-value">
+																<span class="editable" id="username">288</span>
+															</div>
+														</div>
+													</div>
+													
+													<div class="profile-user-info profile-user-info-striped">
+														<div class="profile-info-row">
+															<div class="profile-info-name"> 语言:    </div>
+		
+															<div class="profile-info-value">
+																<span class="editable" id="username">2-GNU C/C++</span>
+															</div>
+														</div>
+													</div>
+													
+													<div class="profile-user-info profile-user-info-striped">
+														<div class="profile-info-row">
+															<div class="profile-info-name"> 提交时间:   </div>
+		
+															<div class="profile-info-value">
+																<span class="editable" id="username">2026-12-06 22:12:24</span>
+															</div>
+														</div>
+													</div>
+													
+													<div class="profile-user-info profile-user-info-striped">
+														<div class="profile-info-row">
+															<div class="profile-info-name"> 题目:  </div>
+			
+															<div class="profile-info-value">
+																<span class="editable" id="username">547-配置文件处理</span>
+															</div>
+														</div>
+													</div>
+													
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+								
+								<div class="row">
+									<div class="col-xs-12">
+										
+										<div class="widget-box ">
+											<div class="widget-header">
+												<h5 class="widget-title">源代码解析</h5>
+												<div class="widget-toolbar">
+													
+													<a href='#' onclick='event.preventDefault();downloadSourceFile(756777);' title='download source code'>
+														<i class='ace-icon fa fa-save bigger-120 blue'></i>
+													</a>
+													<a href="#" data-action="collapse">
+														<i class="ace-icon fa fa-chevron-up"></i>
+													</a>
+												</div>
+											</div>
+											<div class="widget-body">
+												<div class="widget-main">
+													
+													<div id="container" style="height:400px;border:1px solid grey"></div>
+												</div>
+												
+											</div>
+											
+										</div>
+										
+									</div>
+									
+								</div>
+							
+								<div class="row" id="judgement">		
+									<div class="col-xs-12">
+										<div class="widget-box">
+											<div class="widget-header">
+												<h5 class="widget-title">评判信息</h5>
+												<div class="widget-toolbar">	
+													<a href="#" data-action="collapse">
+														<i class="ace-icon fa fa-chevron-up"></i>
+													</a>
+												</div>	
+											</div>
+											<div class="widget-body">
+												<!-- PAGE CONTENT BEGINS -->
+												<table id="judge-table"></table>
+						
+												<div id="judge-pager"></div>
+											</div>
+										</div>
+									</div><!-- /.col -->
+								</div><!-- /.row -->
+								
+								
+								<div class="row">
+									<div class="col-xs-12">
+										<div class="widget-box">
+											<div class="widget-header">
+												<h5 class="widget-title">测试用例运行时间</h5>
+												<div class="widget-toolbar">
+													<a href="#" data-action="reload">
+														<i class="ace-icon fa fa-refresh bigger-120"></i>
+													</a>
+		
+													<a href="#" data-action="collapse">
+														<i class="ace-icon fa fa-chevron-up"></i>
+													</a>
+												</div>
+											</div>
+											<div class="widget-body">
+												<div class="widget-main">
+													<div id="flot-chart"></div>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+								
+								<div class="row">
+									<div class="col-xs-12">
+										<div class="widget-box">
+											<div class="widget-header">
+												<h5 class="widget-title">编译输出</h5>
+												<div class="widget-toolbar">
+													<a href="#" data-action="fullscreen" class="orange2">
+														<i class="ace-icon fa fa-expand"></i>
+													</a>
+		
+													<a href='#' id="compilationHref"  title='download compile output'>
+														<i class='ace-icon fa fa-save bigger-120 blue'></i>
+													</a>
+		
+													<a href="#" data-action="collapse">
+														<i class="ace-icon fa fa-chevron-up"></i>
+													</a>
+												</div>
+											</div>
+											<div class="widget-body">
+												<div class="widget-main">
+													
+													<div id="compileOutput" style="height:200px;border:1px solid grey"></div>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+				
+							</div>
+							<div class="col-xs-4">
+							
+								<div class="row">	
+									<div class="widget-header">
+										<h5 class="widget-title bigger lighter">
+										<i class="ace-icon fa fa-android"></i>
+										AI辅助
+										</h5>													
+									</div>
+									<div class="widget-body">
+										<div class="widget-main no-padding">
+											<h4 class="blue">
+												<i class="purple ace-icon fa fa-magic bigger-110"></i>
+													常见问题
+											</h4>
+											<div class="space-8"></div>
+											<div id="faq-list-4" class="panel-group accordion-style1 accordion-style2">
+												<div class="panel panel-default">
+													<div class="panel-heading">
+														<a href="#faq-4-1" data-parent="#faq-list-4" data-toggle="collapse" class="accordion-toggle collapsed">
+															<i class="ace-icon fa fa-hand-o-right" data-icon-hide="ace-icon fa fa-hand-o-down" data-icon-show="ace-icon fa fa-hand-o-right"></i>&nbsp;
+																题目分析
+														</a>
+													</div>
+	
+													<div class="panel-collapse collapse" id="faq-4-1">
+														<div class="panel-body" id="answer-4-1" style="height:480px;overflow:auto;">
+															
+														</div>
+													</div>
+												</div>
+												<div class="panel panel-default">
+													<div class="panel-heading">
+														<a href="#faq-4-2" data-parent="#faq-list-4" data-toggle="collapse" class="accordion-toggle collapsed">
+															<i class="ace-icon fa fa-hand-o-right" data-icon-hide="ace-icon fa fa-hand-o-down" data-icon-show="ace-icon fa fa-hand-o-right"></i>&nbsp;
+																代码分析
+														</a>
+													</div>
+	
+													<div class="panel-collapse collapse" id="faq-4-2">
+														<div class="panel-body" id="answer-4-2" style="height:480px;overflow:auto;">
+															
+														</div>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+								
+							</div>
+						</div>
+					</div><!-- /.page-content -->
+				</div>
+			</div><!-- /.main-content -->
+		</div><!-- /.main-container -->
+					<div class="footer">
+				<div class="footer-inner">
+					<div class="footer-content">
+						<span class="bigger-120">
+							<span class="blue bolder">XDOJ</span>
+							Application &copy; 2019-2025
+						</span>
+
+						&nbsp; &nbsp;
+						<span class="action-buttons">
+							<a href="#">
+								<i class="ace-icon fa fa-twitter-square light-blue bigger-150"></i>
+							</a>
+
+							<a href="#">
+								<i class="ace-icon fa fa-facebook-square text-primary bigger-150"></i>
+							</a>
+
+							<a href="#">
+								<i class="ace-icon fa fa-rss-square orange bigger-150"></i>
+							</a>
+						</span>
+					</div>
+				</div>
+			</div>
+			<div id="dialog-confirm" class="hide">
+					<div class="space-6"></div>
+
+					<p class="bigger-110 bolder center grey">
+						<i class="ace-icon fa fa-hand-o-right blue bigger-120"></i>
+						Are you sure?
+					</p>
+				</div><!-- #dialog-confirm -->
+			
+		<!-- basic scripts -->
+
+		<!--[if !IE]> -->
+		<script src="/xdoj-ssm/assets/js/jquery-2.1.4.min.js"></script>
+
+		<!-- <![endif]-->
+
+		<!--[if IE]>
+		<script src="assets/js/jquery-1.11.3.min.js"></script>
+		<![endif]-->
+		<script type="text/javascript">
+			if('ontouchstart' in document.documentElement) document.write("<script src='/xdoj-ssm/assets/js/jquery.mobile.custom.min.js'>"+"<"+"/script>");
+		</script>
+		<script src="/xdoj-ssm/assets/js/bootstrap.min.js"></script>
+
+		<!-- page specific plugin scripts -->
+		<script src="/xdoj-ssm/assets/js/bootstrap-datepicker.min.js"></script>
+		<script src="/xdoj-ssm/assets/js/jquery.jqGrid.min.js"></script>
+		<script src="/xdoj-ssm/assets/js/grid.locale-en.js"></script>
+		<script src="/xdoj-ssm/assets/js/ajaxfileupload.js" type="text/javascript"></script>
+		<script src="/xdoj-ssm/assets/js/prettify.min.js"></script>
+		<script src="/xdoj-ssm/assets/js/jquery-ui.min.js"></script>
+		
+		<!--[if lte IE 8]>
+		  <script src="assets/js/excanvas.min.js"></script>
+		<![endif]-->
+		<script src="/xdoj-ssm/assets/js/jquery-ui.custom.min.js"></script>
+		<script src="/xdoj-ssm/assets/js/autosize.min.js"></script>
+		<script src="/xdoj-ssm/assets/js/jquery.inputlimiter.min.js"></script>
+		<script src="/xdoj-ssm/assets/js/jquery.maskedinput.min.js"></script>
+		<script src="/xdoj-ssm/assets/js/bootstrap-tag.min.js"></script>
+		<script src="/xdoj-ssm/assets/js/jquery.flot.min.js"></script>
+		<script src="/xdoj-ssm/assets/js/jquery.flot.pie.min.js"></script>
+		<script src="/xdoj-ssm/assets/js/jquery.flot.resize.min.js"></script>
+		<script src="/xdoj-ssm/assets/js/jquery.flot.categories.js"></script>
+		<!-- ace scripts -->
+		<script src="/xdoj-ssm/assets/js/ace-elements.min.js"></script>
+		<script src="/xdoj-ssm/assets/js/ace.min.js"></script>
+		
+		<!-- my js -->
+		<script src="/xdoj-ssm/js/common.js"></script>
+
+		<!-- inline scripts related to this page -->
+		<script type="text/javascript">
+			
+			var dialogTimer;
+		
+			function downloadCompileOutput(id){
+				//alert(id);
+				window.location.href="/xdoj-ssm/submission/downloadCompile.do?id="+id;
+			}
+			function downloadSourceFile(id){
+				//alert(id);
+				window.location.href="/xdoj-ssm/submission/downloadSource.do?id="+id;
+			}	
+			function downloadProgramOutput(id){
+				window.location.href="/xdoj-ssm/submission/downloadProgramOutput.do?id="+id;
+			}
+			/*
+			function dialog(dialogId) {
+		      	$.ajax({
+			  		url: "/xdoj-ssm/aiassistant/getDialogContent.do",
+			        data:{"dialogId":dialogId},
+			        type: "post",
+			        traditional:true,
+			        success:function(data)
+			        {
+			        	//console.log(data);
+			        	if(data.content.length>0){
+							$('#analyseResult').html(data.content);
+							$('#analyseResult').scrollTop($('#analyseResult')[0].scrollHeight);
+			        	}
+			        	if(data.finishReason!="stop"){
+				        	dialogTimer = setTimeout( dialog, 100,dialogId );
+				      	}
+				      	
+			        },
+			        error:function()
+			        {
+			        	alert('request fail');
+			        },
+			        complete:function()
+			        {
+			        }
+			    });
+		    }
+			*/
+			function dialog(dialogParam) {
+		      	$.ajax({
+			  		url: "/xdoj-ssm/aiassistant/getDialogContent.do",
+			        data:{"dialogId":dialogParam.dialogId},
+			        type: "post",
+			        traditional:true,
+			        success:function(data)
+			        {
+			        	//console.log(data);
+
+			        	if(data.content.length>0){
+							//$('#analyseResult').html(data.content);
+							$('#'+dialogParam.divId).html(data.content);
+							//$('#dialogContainer').scrollTop($('#dialogContainer')[0].scrollHeight);
+							//$('#'+divId).scrollTop($('#'+divId)[0].scrollHeight);
+			        	}
+			        	if(data.finishReason!="stop"){
+				        	dialogTimer = setTimeout( dialog, 100,dialogParam );
+				      	}
+				      	
+			        },
+			        error:function()
+			        {
+			        	alert('request fail');
+			        },
+			        complete:function()
+			        {
+			        }
+			    });
+		    }
+			function analyseCode(id) {
+				console.log(id);
+				
+				$.ajax({
+					url: "/xdoj-ssm/aiassistant/analyseSubmission.do",
+					type: "post",
+	                //contentType: "application/json",//如果想以json格式把数据提交到后台的话，这个必须有，否则只会当做表单提交
+					data: {
+						"submissionId": id,
+						"dialogId": ""
+					},
+					dataType: "json",//期待返回的数据类型
+					traditional:true,
+					success:function(data){
+						$('#analyseResult').html("请等待代码解析生成...");
+						dialogTimer = setTimeout( dialog, 100,data.dialogId);
+
+					},
+					error:function(){
+						alert('request fail');
+					},
+				});
+				
+			}
+	
+			jQuery(function($) {
+				//set gnu as selected language
+				$('#languageId').val(2);
+				
+				var compileOutputEditor;
+				require.config({ paths: { 'vs': '/xdoj-ssm/assets/monaco-editor/min/vs' }});
+				
+				require(['vs/editor/editor.main'], function() {
+
+					var codeObj={"code":["#include <stdio.h>","#include <string.h>","#include <ctype.h>","","int match(char p[], char s[])","{","    int a[128][128] = {0};","    a[0][0] = 1;","    for (int i = 1; p[i - 1]; ++i)","    {","        if (p[i - 1] == '*')","            a[i][0] = a[i - 1][0];","        for (int j = 1; s[j - 1]; ++j)","        {","            if (p[i - 1] == '*')","                a[i][j] = a[i - 1][j] || a[i][j - 1];","            else if (p[i - 1] == '?' || p[i - 1] == s[j - 1])","                a[i][j] = a[i - 1][j - 1];","        }","    }","    return a[strlen(p)][strlen(s)];","}","","char *trim(char s[])","{","    while (isspace((unsigned char)*s))","        ++s;","    int n = strlen(s);","    while (n && isspace((unsigned char)s[n - 1]))","        s[--n] = '\\0';","    return s;","}","","int main(void)","{","    int n, found = 0, c;","    char p[128], line[256];","    scanf(\"%d%127s\", &n, p);","    while ((c = getchar()) != '\\n' && c != EOF)","        ;","    while (n-- && fgets(line, sizeof(line), stdin))","    {","        char *key = trim(line);","        if (*key == '%')","            continue;","        char *value = strchr(key, ':');","        if (!value)","            continue;","        *value++ = '\\0';","        key = trim(key);","        value = trim(value);","        if (match(p, key))","        {","            printf(\"%s: %s\\n\", key, value);","            found = 1;","        }","    }","    if (!found)","        printf(\"not found!\\n\");","    return 0;","}"]};
+					var code=codeObj.code;
+					var strs= new Array(); //定义一数组
+					for (var i = 0; i < code.length; i++) {
+				        strs.push(code[i]);
+				    }
+
+					//console.log(strs);
+					var editor = monaco.editor.create(document.getElementById('container'), {
+						value: strs.join('\n'),
+						language: 'cpp',
+						readOnly: true
+					});
+					//alert(editor);
+					
+					
+					//alert(compileOutputEditor);
+				});
+				
+				//autosize($('textarea[class*=autosize]'));
+				
+				//window.prettyPrint && prettyPrint();
+				/*
+				$('#id-check-horizontal').removeAttr('checked').on('click', function(){
+					$('#dt-list-1').toggleClass('dl-horizontal').prev().html(this.checked ? '&lt;dl class="dl-horizontal"&gt;' : '&lt;dl&gt;');
+				});
+				*/
+				
+				$('#faq-4-1').on('show.bs.collapse', function () {
+		            //alert('嘿，当您展开时会提示本警告');
+					if (!$('#answer-4-1').text().trim()) {
+					   
+						$("#answer-4-1").text("please wait...");
+						$.ajax({
+							url: "/xdoj-ssm/aiassistant/problemAnalyse.do",
+							type: "post",
+			                //contentType: "application/json",//如果想以json格式把数据提交到后台的话，这个必须有，否则只会当做表单提交
+							data: {
+								//"userId": "26030100003",
+								"problemId": "547",
+								"dialogId": ""
+							},
+							dataType: "json",//期待返回的数据类型
+							traditional:true,
+							success:function(data){
+														
+								//var dialogDivObj="<div id=\""+data.dialogId+"\">please wait...</div>";
+								
+								//$("#answer-4-1").append(dialogDivObj);
+								//$('#dialogContainer').scrollTop($('#dialogContainer')[0].scrollHeight);
+								//$('#question').val('');
+								var dialogParam={ "dialogId": data.dialogId, "divId": "answer-4-1"};
+								dialogTimer = setTimeout( dialog, 100,dialogParam);
+								
+							},
+							error:function(){
+								alert('AI assitant disabled');
+							},
+						});
+					}
+		        });
+				
+				
+				$('#faq-4-2').on('show.bs.collapse', function () {
+		            //alert('嘿，当您展开时会提示本警告');
+					if (!$('#answer-4-2').text().trim()) {
+					   
+						$("#answer-4-2").text("please wait...");
+						$.ajax({
+							url: "/xdoj-ssm/aiassistant/codeAnalyse.do",
+							type: "post",
+			                //contentType: "application/json",//如果想以json格式把数据提交到后台的话，这个必须有，否则只会当做表单提交
+							data: {
+								//"userId": "26030100003",
+								"submissionId": "756777",
+								"dialogId": ""
+							},
+							dataType: "json",//期待返回的数据类型
+							traditional:true,
+							success:function(data){
+														
+								//var dialogDivObj="<div id=\""+data.dialogId+"\">please wait...</div>";
+								
+								//$("#answer-4-1").append(dialogDivObj);
+								//$('#dialogContainer').scrollTop($('#dialogContainer')[0].scrollHeight);
+								//$('#question').val('');
+								
+								//dialogTimer = setTimeout( dialog, 100,data.dialogId,'answer-4-2');
+								var dialogParam={ "dialogId": data.dialogId, "divId": "answer-4-2"};
+								dialogTimer = setTimeout( dialog, 100,dialogParam);
+								
+							},
+							error:function(){
+								alert('AI assitant disabled');
+							},
+						});
+					}
+		        });
+				
+				
+				var sales_charts = $('#flot-chart').css({'width':'100%' , 'height':'220px'});
+				
+				var grid_selector = "#judge-table";
+				var pager_selector = "#judge-pager";
+				
+				var parent_column = $(grid_selector).closest('[class*="col-"]');
+				//resize to fit page size
+				$(window).on('resize.jqGrid', function () {
+					$(grid_selector).jqGrid( 'setGridWidth', parent_column.width() );
+			    })
+				
+				//resize on sidebar collapse/expand
+				$(document).on('settings.ace.jqGrid' , function(ev, event_name, collapsed) {
+					if( event_name === 'sidebar_collapsed' || event_name === 'main_container_fixed' ) {
+						//setTimeout is for webkit only to give time for DOM changes and then redraw!!!
+						setTimeout(function() {
+							$(grid_selector).jqGrid( 'setGridWidth', parent_column.width() );
+						}, 20);
+					}
+			    })
+				
+				jQuery(grid_selector).jqGrid({
+					
+					url:'/xdoj-ssm/submission/listJudge.do?submissionId='+'756777',
+					datatype: "json",
+					height: 200,
+					colModel:[
+						
+						{label:'编号',name: 'id', width: 60, editable: false },
+						{label:'评判结果',name:'judgementText',index:'judgement_text',width:90, editable: false,
+						    formatter: function (cellvalue, options, rowObject) {
+					        	var colors=["black","green","red","red"];
+					        	return "<font color="+colors[rowObject.judgement]+">"+ rowObject.judgementText+"</font>";
+					    	},
+						},
+						{label:'分数',name:'points',index:'points', width:70,editable: false},
+						{label:'开始时间',name:'startTime',index:'start_time',width:90, editable: false,sorttype:"date",formatter:"date",formatoptions:{srcformat:'Y-m-d H:i:s',newformat:'Y-m-d H:i'}},
+						{label:'结束时间',name:'endTime',index:'end_time', width:90,editable: false,sorttype:"date",formatter:"date",formatoptions:{srcformat:'Y-m-d H:i:s',newformat:'Y-m-d H:i'}},
+						{label:'编译结果',name:'compileOutputStr',index:'compile_output_str', width:70,editable: false,hidden:true},
+					], 
+			
+					viewrecords : true,
+					rowNum:5,
+					rowList:[5,10,20],
+					pager : pager_selector,
+					altRows: true,
+					//toppager: true,
+					
+					multiselect: false,
+					//multikey: "ctrlKey",
+			        multiboxonly: true,
+			
+					loadComplete : function() {
+						var table = this;
+						setTimeout(function(){
+							styleCheckbox(table);
+							
+							updateActionIcons(table);
+							updatePagerIcons(table);
+							enableTooltips(table);
+						}, 0);
+						//获取行数
+						var rows = $(grid_selector).getGridParam("reccount");
+						if(rows>0){
+							var ids = $(grid_selector).getDataIDs();//获取所有行的id
+							$(grid_selector).jqGrid('setSelection',ids[0]);//选中第一行
+						}
+					},
+			
+					editurl: "",//nothing is saved
+					//caption: "Judges",
+					jsonReader: {  
+						id:"id",
+						root:"data",
+			        	page:"page", 
+			        	total:"totalpages",        
+			        	records:"totalCount", 
+			        	repeatitems:false
+			        },
+			        onSelectRow: function(id) {
+			        	
+			        	var rowData = $(grid_selector).jqGrid('getRowData',id);
+			        	//$("#compileOutput").val(rowData.compileOutputStr);
+			        	//autosize($('textarea[class*=autosize]'));
+			        	$("#compilationHref").attr("onclick","downloadCompileOutput("+id+");");
+			        	//$('#compilation').text(rowData.compileOutputStr);
+			        	
+			        	if(compileOutputEditor==undefined){
+			        		//alert('create editor for compile output');
+			        		
+			        		require.config({ paths: { 'vs': '/xdoj-ssm/assets/monaco-editor/min/vs' }});
+							
+							require(['vs/editor/editor.main'], function() {
+
+				        		compileOutputEditor= monaco.editor.create(document.getElementById('compileOutput'), {
+									language: 'plaintext',
+									readOnly: true,
+									minimap: {
+										enabled: false
+									}
+								});
+				        		//alert(compileOutputEditor);
+				        		compileOutputEditor.setValue(rowData.compileOutputStr);
+							});
+			        	}
+			        	else
+			        		//alert(compileOutputEditor);
+			        		compileOutputEditor.setValue(rowData.compileOutputStr);
+			        		$.ajax(
+				                {
+				                    url: "/xdoj-ssm/submission/listAllJudgeRun.do",
+				                    data:{"judgeId":id},
+				                    type: "post",
+				                    traditional:true,
+				                    beforeSend:function()
+				                    {
+				                        return true;
+				                    },
+				                    success:function(data)
+				                    {
+				                    	var options={
+				            					series: {
+				            						bars: {
+				            							show: true,
+				            							barWidth: 0.5,
+				            							align: "center",
+				            							fillcorlo:'red'
+				            						}
+				            					},
+				            					xaxis: {
+				            						mode: "categories",
+				            						showTicks: false,
+				            						gridLines: false
+				            					}
+				            				};//options
+				                    	var d1=[];
+				                    	for (var i = 0; i < data.totalCount; i ++) {
+				        					var e=new Array("case "+(i+1),data.data[i].runTime/1000.0);
+				        					//alert(e);
+				        					d1.push(["case "+(i+1),data.data[i].runTime/1000.0]);
+				        				}
+				        				$.plot('#flot-chart', [{color:'red',data:d1}], options);
+				                    },
+				                    error:function()
+				                    {
+				                        alert('request fail');
+				                    },
+				                    complete:function()
+				                    {
+				                        // $('#tips').hide();
+				                    }
+				                });
+			        },
+			        subGrid : true,
+					//subGridModel: [{ name : ['No','Item Name','Qty'], width : [55,200,80] }],
+					//datatype: "xml",
+					subGridOptions : {
+						plusicon : "ace-icon fa fa-plus center bigger-110 blue",
+						minusicon  : "ace-icon fa fa-minus center bigger-110 blue",
+						openicon : "ace-icon fa fa-chevron-right center orange"
+					},
+					//for this example we are using local data
+					subGridRowExpanded: function (subgridDivId, rowId) {
+						var subgrid_table_id = subgridDivId + "_t";
+						
+						var subgrid_pager_id;  
+			            subgrid_pager_id = subgridDivId + "_pgr"  // (4)根据subgrid_id定义对应的子表格的pager的id  
+			            //alert(rowId);  
+			            // (5)动态添加子报表的table和pager   
+			            $("#" + subgridDivId).html("<table id='"+subgrid_table_id+"' class='scroll'></table><div id='"+subgrid_pager_id+"' class='scroll'></div>");  
+			              
+			            // (6)创建jqGrid对象   
+			            $("#" + subgrid_table_id).jqGrid({  
+			                url: "/xdoj-ssm/submission/listJudgeRun.do?judgeId="+rowId,  // (7)子表格数据对应的url，注意传入的contact.id参数  
+			                datatype: "json", 
+			                //caption: "Run",
+			                colModel: [
+			                	
+								{ label:'编号', name: 'id', width: 100,hidden:true },
+								{ label:'用例编号', name: 'testcaseId', width: 150,hidden:true },
+								{ label:'用例描述', name: 'testcaseDescription', width: 200 },
+								{ label:'运行时间(ms)', name: 'runTime', width: 150 },
+								{ label:'消耗内存(KB)', name: 'memory', width: 150 },
+								{ label:'运行结果', name: 'result', width: 150,
+									formatter: function (cellvalue, options, rowObject) {
+										var colors=["red","green","red","red","red","red","orange"];
+										var results=["EXECUTE_CORRECT","正确","错误","输出超限","超时","运行时错误","格式错误"];
+
+										return "<font color="+colors[rowObject.result]+">"+results[rowObject.result]+"</font>";
+									},
+								}
+							],
+			                jsonReader: {   // (8)针对子表格的jsonReader设置  
+			                	id:"id",
+					        	root:"data", //æ°æ®è®°å½æ°ç»å
+					        	page:"page", //å½åé¡µ
+					        	total:"totalpages",  //æ»é¡µæ°        
+					        	records:"totalCount", //æ»è¡æ°
+					        	repeatitems:false
+			                },  
+			                //prmNames: {search: "search"},  
+			                pager: subgrid_pager_id, 
+			                pagerpos: 'left',
+			                viewrecords: true,  
+			                height: "100%",  
+			                rowNum: 5,
+			                loadComplete : function() {
+								var table = this;
+								setTimeout(function(){
+									//styleCheckbox(table);
+									
+									//updateActionIcons(table);
+									updatePagerIcons(table);
+									enableTooltips(table);
+								}, 0);
+							},
+			           });  
+					},
+				});//.navGrid(pager_selector,{add: true,addicon : 'ace-icon fa fa-plus-circle purple',edit: false,del: false,search: true,searchicon : 'ace-icon fa fa-search orange',refresh:true,refreshicon : 'ace-icon fa fa-refresh green',view: false,viewicon : 'ace-icon fa fa-search-plus grey'});
+				
+				$(window).triggerHandler('resize.jqGrid');//trigger window resize to make the grid get the correct size
+				
+				//switch element when editing inline
+				function aceSwitch( cellvalue, options, cell ) {
+					setTimeout(function(){
+						$(cell) .find('input[type=checkbox]')
+							.addClass('ace ace-switch ace-switch-5')
+							.after('<span class="lbl"></span>');
+					}, 0);
+				}
+				//enable datepicker
+				function pickDate( cellvalue, options, cell ) {
+					setTimeout(function(){
+						$(cell) .find('input[type=text]')
+							.datepicker({format:'yyyy-mm-dd' , autoclose:true}); 
+					}, 0);
+				}
+				
+				//navButtons
+				jQuery(grid_selector).jqGrid('navGrid',pager_selector,
+					{ 	//navbar options
+						edit: false,
+						editicon : 'ace-icon fa fa-pencil blue',
+						add: false,
+						addicon : 'ace-icon fa fa-plus-circle purple',
+						del: false,
+						delicon : 'ace-icon fa fa-trash-o red',
+						search: false,
+						searchicon : 'ace-icon fa fa-search orange',
+						refresh: true,
+						refreshicon : 'ace-icon fa fa-refresh green',
+						view: false,
+						viewicon : 'ace-icon fa fa-search-plus grey',
+					},
+					{
+						
+					},
+					{
+						//new record form
+						
+					},
+					{
+					},
+					{
+						//search form
+						
+					},
+					{
+						//view record form
+						
+					}
+				)
+				
+				function style_edit_form(form) {
+					//enable datepicker on "sdate" field and switches for "stock" field
+					form.find('input[name=sdate]').datepicker({format:'yyyy-mm-dd' , autoclose:true})
+					
+					form.find('input[name=stock]').addClass('ace ace-switch ace-switch-5').after('<span class="lbl"></span>');
+							   //don't wrap inside a label element, the checkbox value won't be submitted (POST'ed)
+							  //.addClass('ace ace-switch ace-switch-5').wrap('<label class="inline" />').after('<span class="lbl"></span>');
+			
+							
+					//update buttons classes
+					var buttons = form.next().find('.EditButton .fm-button');
+					buttons.addClass('btn btn-sm').find('[class*="-icon"]').hide();//ui-icon, s-icon
+					buttons.eq(0).addClass('btn-primary').prepend('<i class="ace-icon fa fa-check"></i>');
+					buttons.eq(1).prepend('<i class="ace-icon fa fa-times"></i>')
+					
+					buttons = form.next().find('.navButton a');
+					buttons.find('.ui-icon').hide();
+					buttons.eq(0).append('<i class="ace-icon fa fa-chevron-left"></i>');
+					buttons.eq(1).append('<i class="ace-icon fa fa-chevron-right"></i>');		
+				}
+			
+				function style_delete_form(form) {
+					var buttons = form.next().find('.EditButton .fm-button');
+					buttons.addClass('btn btn-sm btn-white btn-round').find('[class*="-icon"]').hide();//ui-icon, s-icon
+					buttons.eq(0).addClass('btn-danger').prepend('<i class="ace-icon fa fa-trash-o"></i>');
+					buttons.eq(1).addClass('btn-default').prepend('<i class="ace-icon fa fa-times"></i>')
+				}
+				
+				function style_search_filters(form) {
+					form.find('.delete-rule').val('X');
+					form.find('.add-rule').addClass('btn btn-xs btn-primary');
+					form.find('.add-group').addClass('btn btn-xs btn-success');
+					form.find('.delete-group').addClass('btn btn-xs btn-danger');
+				}
+				function style_search_form(form) {
+					var dialog = form.closest('.ui-jqdialog');
+					var buttons = dialog.find('.EditTable')
+					buttons.find('.EditButton a[id*="_reset"]').addClass('btn btn-sm btn-info').find('.ui-icon').attr('class', 'ace-icon fa fa-retweet');
+					buttons.find('.EditButton a[id*="_query"]').addClass('btn btn-sm btn-inverse').find('.ui-icon').attr('class', 'ace-icon fa fa-comment-o');
+					buttons.find('.EditButton a[id*="_search"]').addClass('btn btn-sm btn-purple').find('.ui-icon').attr('class', 'ace-icon fa fa-search');
+				}
+				
+				function beforeDeleteCallback(e) {
+					var form = $(e[0]);
+					if(form.data('styled')) return false;
+					
+					form.closest('.ui-jqdialog').find('.ui-jqdialog-titlebar').wrapInner('<div class="widget-header" />')
+					style_delete_form(form);
+					
+					form.data('styled', true);
+				}
+				
+				function beforeEditCallback(e) {
+					var form = $(e[0]);
+					form.closest('.ui-jqdialog').find('.ui-jqdialog-titlebar').wrapInner('<div class="widget-header" />')
+					style_edit_form(form);
+				}
+			
+			
+			
+				//it causes some flicker when reloading or navigating grid
+				//it may be possible to have some custom formatter to do this as the grid is being created to prevent this
+				//or go back to default browser checkbox styles for the grid
+				function styleCheckbox(table) {
+				/**
+					$(table).find('input:checkbox').addClass('ace')
+					.wrap('<label />')
+					.after('<span class="lbl align-top" />')
+			
+			
+					$('.ui-jqgrid-labels th[id*="_cb"]:first-child')
+					.find('input.cbox[type=checkbox]').addClass('ace')
+					.wrap('<label />').after('<span class="lbl align-top" />');
+				*/
+				}
+				
+			
+				//unlike navButtons icons, action icons in rows seem to be hard-coded
+				//you can change them like this in here if you want
+				function updateActionIcons(table) {
+					/**
+					var replacement = 
+					{
+						'ui-ace-icon fa fa-pencil' : 'ace-icon fa fa-pencil blue',
+						'ui-ace-icon fa fa-trash-o' : 'ace-icon fa fa-trash-o red',
+						'ui-icon-disk' : 'ace-icon fa fa-check green',
+						'ui-icon-cancel' : 'ace-icon fa fa-times red'
+					};
+					$(table).find('.ui-pg-div span.ui-icon').each(function(){
+						var icon = $(this);
+						var $class = $.trim(icon.attr('class').replace('ui-icon', ''));
+						if($class in replacement) icon.attr('class', 'ui-icon '+replacement[$class]);
+					})
+					*/
+				}
+				
+				//replace icons with FontAwesome icons like above
+				function updatePagerIcons(table) {
+					var replacement = 
+					{
+						'ui-icon-seek-first' : 'ace-icon fa fa-angle-double-left bigger-140',
+						'ui-icon-seek-prev' : 'ace-icon fa fa-angle-left bigger-140',
+						'ui-icon-seek-next' : 'ace-icon fa fa-angle-right bigger-140',
+						'ui-icon-seek-end' : 'ace-icon fa fa-angle-double-right bigger-140'
+					};
+					$('.ui-pg-table:not(.navtable) > tbody > tr > .ui-pg-button > .ui-icon').each(function(){
+						var icon = $(this);
+						var $class = $.trim(icon.attr('class').replace('ui-icon', ''));
+						
+						if($class in replacement) icon.attr('class', 'ui-icon '+replacement[$class]);
+					})
+				}
+			
+				function enableTooltips(table) {
+					$('.navtable .ui-pg-button').tooltip({container:'body'});
+					$(table).find('.ui-pg-div').tooltip({container:'body'});
+				}
+			
+				//var selr = jQuery(grid_selector).jqGrid('getGridParam','selrow');
+			
+				$(document).one('ajaxloadstart.page', function(e) {
+					$.jgrid.gridDestroy(grid_selector);
+					$('.ui-jqdialog').remove();
+				});
+			});
+		</script>	
+		<script src="/xdoj-ssm/assets/monaco-editor/min/vs/loader.js"></script>
+		
+	</body>
+</html>

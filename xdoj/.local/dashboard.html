@@ -1,0 +1,884 @@
+ 
+
+<!DOCTYPE html>
+
+<html lang="en">
+	<head>
+		<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+		<meta charset="utf-8" />
+		<title>Profile - XDOJ Team</title>
+
+		<meta name="description" content="overview &amp; stats" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+
+		<!-- bootstrap & fontawesome -->
+		<link rel="stylesheet" href="/xdoj-ssm/assets/css/bootstrap.min.css" />
+		<link rel="stylesheet" href="/xdoj-ssm/assets/font-awesome/4.5.0/css/font-awesome.min.css" />
+
+		<!-- page specific plugin styles -->
+		<link rel="stylesheet" href="/xdoj-ssm/assets/css/jquery-ui.custom.min.css" />
+		<link rel="stylesheet" href="/xdoj-ssm/assets/css/chosen.min.css" />
+		<link rel="stylesheet" href="/xdoj-ssm/assets/css/bootstrap-datepicker3.min.css" />
+		<link rel="stylesheet" href="/xdoj-ssm/assets/css/bootstrap-timepicker.min.css" />
+		<link rel="stylesheet" href="/xdoj-ssm/assets/css/daterangepicker.min.css" />
+		<link rel="stylesheet" href="/xdoj-ssm/assets/css/bootstrap-datetimepicker.min.css" />
+		<link rel="stylesheet" href="/xdoj-ssm/assets/css/bootstrap-colorpicker.min.css" />
+		
+		<!-- text fonts -->
+		<link rel="stylesheet" href="/xdoj-ssm/assets/css/fonts.googleapis.com.css" />
+
+		<!-- ace styles -->
+		<link rel="stylesheet" href="/xdoj-ssm/assets/css/ace.min.css" class="ace-main-stylesheet" id="main-ace-style" />
+
+		<!--[if lte IE 9]>
+			<link rel="stylesheet" href="assets/css/ace-part2.min.css" class="ace-main-stylesheet" />
+		<![endif]-->
+		<link rel="stylesheet" href="/xdoj-ssm/assets/css/ace-skins.min.css" />
+		<link rel="stylesheet" href="/xdoj-ssm/assets/css/ace-rtl.min.css" />
+
+		<!--[if lte IE 9]>
+		  <link rel="stylesheet" href="assets/css/ace-ie.min.css" />
+		<![endif]-->
+
+		<!-- inline styles related to this page -->
+
+		<!-- ace settings handler -->
+		<script src="/xdoj-ssm/assets/js/ace-extra.min.js"></script>
+
+		<!-- HTML5shiv and Respond.js for IE8 to support HTML5 elements and media queries -->
+
+		<!--[if lte IE 8]>
+		<script src="assets/js/html5shiv.min.js"></script>
+		<script src="assets/js/respond.min.js"></script>
+		<![endif]-->
+	</head>
+
+	<body class="no-skin">
+		 
+
+
+<div id="navbar" class="navbar navbar-default          ace-save-state">
+	<div class="navbar-container ace-save-state" id="navbar-container">
+				<button type="button" class="navbar-toggle menu-toggler pull-left" id="menu-toggler" data-target="#sidebar">
+					<span class="sr-only">Toggle sidebar</span>
+
+					<span class="icon-bar"></span>
+
+					<span class="icon-bar"></span>
+
+					<span class="icon-bar"></span>
+				</button>
+
+				<div class="navbar-header pull-left">
+					<a href="index.jsp" class="navbar-brand">
+						<small>
+							<i class="fa fa-leaf"></i>
+							XDOJ-Student
+						</small>
+					</a>
+				</div>
+				<div class="navbar-header pull-middle">
+					<a href="#" class="navbar-brand">
+						<small>
+							<i class="fa fa-clock"></i>
+							 [ - ]
+						</small>
+					</a>
+				</div>
+				<div class="navbar-buttons navbar-header pull-right" role="navigation">
+					<ul class="nav ace-nav">
+						<li class="grey dropdown-modal">
+							<a data-toggle="dropdown" class="dropdown-toggle" href="#">
+								<i class="ace-icon fa fa-tasks"></i>
+								<span class="badge badge-grey">4</span>
+							</a>
+
+							<ul class="dropdown-menu-right dropdown-navbar dropdown-menu dropdown-caret dropdown-close">
+								<li class="dropdown-header">
+									<i class="ace-icon fa fa-check"></i>
+									4 Tasks to complete
+								</li>
+
+								<li class="dropdown-content">
+									<ul class="dropdown-menu dropdown-navbar">
+										<li>
+											<a href="#">
+												<div class="clearfix">
+													<span class="pull-left">Software Update</span>
+													<span class="pull-right">65%</span>
+												</div>
+
+												<div class="progress progress-mini">
+													<div style="width:65%" class="progress-bar"></div>
+												</div>
+											</a>
+										</li>
+
+										<li>
+											<a href="#">
+												<div class="clearfix">
+													<span class="pull-left">Hardware Upgrade</span>
+													<span class="pull-right">35%</span>
+												</div>
+
+												<div class="progress progress-mini">
+													<div style="width:35%" class="progress-bar progress-bar-danger"></div>
+												</div>
+											</a>
+										</li>
+
+										<li>
+											<a href="#">
+												<div class="clearfix">
+													<span class="pull-left">Unit Testing</span>
+													<span class="pull-right">15%</span>
+												</div>
+
+												<div class="progress progress-mini">
+													<div style="width:15%" class="progress-bar progress-bar-warning"></div>
+												</div>
+											</a>
+										</li>
+
+										<li>
+											<a href="#">
+												<div class="clearfix">
+													<span class="pull-left">Bug Fixes</span>
+													<span class="pull-right">90%</span>
+												</div>
+
+												<div class="progress progress-mini progress-striped active">
+													<div style="width:90%" class="progress-bar progress-bar-success"></div>
+												</div>
+											</a>
+										</li>
+									</ul>
+								</li>
+
+								<li class="dropdown-footer">
+									<a href="#">
+										See tasks with details
+										<i class="ace-icon fa fa-arrow-right"></i>
+									</a>
+								</li>
+							</ul>
+						</li>
+
+						<li class="purple dropdown-modal">
+							<a data-toggle="dropdown" class="dropdown-toggle" href="#">
+								<i class="ace-icon fa fa-bell icon-animated-bell"></i>
+								<span class="badge badge-important">8</span>
+							</a>
+
+							<ul class="dropdown-menu-right dropdown-navbar navbar-pink dropdown-menu dropdown-caret dropdown-close">
+								<li class="dropdown-header">
+									<i class="ace-icon fa fa-exclamation-triangle"></i>
+									1 Notifications
+								</li>
+
+								<li class="dropdown-content">
+									<ul class="dropdown-menu dropdown-navbar navbar-pink" id="message-list" name="message_list">
+										<li>
+											<a href="#">
+												<div class="clearfix">
+													<span class="pull-left">
+														<i class="btn btn-xs no-hover btn-pink fa fa-comment"></i>
+														New Comments
+													</span>
+													<span class="pull-right badge badge-info">+12</span>
+												</div>
+											</a>
+										</li>
+
+									</ul>
+								</li>
+
+								<li class="dropdown-footer">
+									<a href="#">
+										See all notifications
+										<i class="ace-icon fa fa-arrow-right"></i>
+									</a>
+								</li>
+							</ul>
+						</li>
+
+						<li class="green dropdown-modal">
+							<a data-toggle="dropdown" class="dropdown-toggle" href="#">
+								<i class="ace-icon fa fa-envelope icon-animated-vertical"></i>
+								<span class="badge badge-success">5</span>
+							</a>
+
+							<ul class="dropdown-menu-right dropdown-navbar dropdown-menu dropdown-caret dropdown-close">
+								<li class="dropdown-header">
+									<i class="ace-icon fa fa-envelope-o"></i>
+									5 Messages
+								</li>
+
+								<li class="dropdown-content">
+									<ul class="dropdown-menu dropdown-navbar">
+										<li>
+											<a href="#" class="clearfix">
+												<img src="/xdoj-ssm/assets/images/avatars/avatar.png" class="msg-photo" alt="Alex's Avatar" />
+												<span class="msg-body">
+													<span class="msg-title">
+														<span class="blue">Alex:</span>
+														Ciao sociis natoque penatibus et auctor ...
+													</span>
+
+													<span class="msg-time">
+														<i class="ace-icon fa fa-clock-o"></i>
+														<span>a moment ago</span>
+													</span>
+												</span>
+											</a>
+										</li>
+
+										<li>
+											<a href="#" class="clearfix">
+												<img src="/xdoj-ssm/assets/images/avatars/avatar5.png" class="msg-photo" alt="Fred's Avatar" />
+												<span class="msg-body">
+													<span class="msg-title">
+														<span class="blue">Fred:</span>
+														Vestibulum id penatibus et auctor  ...
+													</span>
+
+													<span class="msg-time">
+														<i class="ace-icon fa fa-clock-o"></i>
+														<span>10:09 am</span>
+													</span>
+												</span>
+											</a>
+										</li>
+									</ul>
+								</li>
+
+								<li class="dropdown-footer">
+									<a href="inbox.html">
+										See all messages
+										<i class="ace-icon fa fa-arrow-right"></i>
+									</a>
+								</li>
+							</ul>
+						</li>
+
+						<li class="light-blue dropdown-modal">
+							<a data-toggle="dropdown" href="#" class="dropdown-toggle">
+								<img class="nav-user-photo" src="/xdoj-ssm/assets/images/avatars/user.jpg" alt="Jason's Photo" />
+								<span class="user-info">
+									<small>胡轩玮</small>
+									<small>26030100003</small>
+								</span>
+
+								<i class="ace-icon fa fa-caret-down"></i>
+							</a>
+
+							<ul class="user-menu dropdown-menu-right dropdown-menu dropdown-yellow dropdown-caret dropdown-close">
+								<li>
+									<a href="#">
+										<i class="ace-icon fa fa-cog"></i>
+										设置
+									</a>
+								</li>
+								<li class="divider"></li>
+
+								<li>
+									<a href="/xdoj-ssm/user/logout.do">
+										<i class="ace-icon fa fa-power-off"></i>
+										注销
+									</a>
+								</li>
+							</ul>
+						</li>
+					</ul>
+				</div>
+	</div><!-- /.navbar-container -->
+    <script src="/xdoj-ssm/assets/js/jquery-2.1.4.min.js"></script>
+    <script type="text/javascript">
+    	/*
+        if (!!window.EventSource){//1EventSource只有新式浏览器才有Chrome、Firefox等
+            // EventSource是SSE的客户端
+            var source = new EventSource('/message/createConnect?userId='+'26030100003');
+            //var s='';
+            //添加SSE客户端监听，在此获得服务器端推送的通知
+            source.addEventListener('message',function (e) {//2
+                //s += e.data+"<br/>";
+                //$("#msgFromPush").html(s);
+                console.log(e.data);
+                if($("#message-list").children().length >=5){
+            		console.log("最多允许添加5个");
+            		return;
+            	}
+            	$('#message-list').append('<li class="item" >'+e.data+'</li>');
+            });
+            source.addEventListener('open',function (e) {
+                console.log("连接打开");
+            },false);
+            source.addEventListener('error',function (e) {
+                if (e.readyState == EventSource.CLOSED){
+                    console.log("连接关闭");
+                }else {
+                    console.log(e.readyState);
+                }
+            },false);
+        }
+        else {
+            console.log("你的浏览器不支持SSE");
+        }
+        */
+    </script>
+</div>
+
+		
+		<div class="main-container ace-save-state" id="main-container">
+			<script type="text/javascript">
+				try{ace.settings.loadState('main-container')}catch(e){}
+			</script>
+			 
+
+		<div id="sidebar" class="sidebar                  responsive                    ace-save-state">
+				<script type="text/javascript">
+					try{ace.settings.loadState('sidebar')}catch(e){}
+				</script>
+
+				<div class="sidebar-shortcuts" id="sidebar-shortcuts">
+					<div class="sidebar-shortcuts-large" id="sidebar-shortcuts-large">
+						<button class="btn btn-success">
+							<i class="ace-icon fa fa-signal"></i>
+						</button>
+
+						<button class="btn btn-info">
+							<i class="ace-icon fa fa-pencil"></i>
+						</button>
+
+						<button class="btn btn-warning">
+							<i class="ace-icon fa fa-users"></i>
+						</button>
+
+						<button class="btn btn-danger">
+							<i class="ace-icon fa fa-cogs"></i>
+						</button>
+					</div>
+
+					<div class="sidebar-shortcuts-mini" id="sidebar-shortcuts-mini">
+						<span class="btn btn-success"></span>
+
+						<span class="btn btn-info"></span>
+
+						<span class="btn btn-warning"></span>
+
+						<span class="btn btn-danger"></span>
+					</div>
+				</div><!-- /.sidebar-shortcuts -->
+				<ul class="nav nav-list">
+					
+					<li class=active>
+					
+						<a href="dashboard.do">
+							<i class="menu-icon fa fa-pie-chart"></i>
+							<span class="menu-text"> 数据统计 </span>
+						</a>
+
+						<b class="arrow"></b>
+					</li>
+					
+					
+					<li>
+					
+						<a href="profile.do">
+							<i class="menu-icon fa fa-user"></i>
+							<span class="menu-text"> 个人概要</span>
+						</a>
+
+						<b class="arrow"></b>
+					</li>
+					
+					
+					
+					
+					<li>
+					
+						<a href="assistant.do">
+							<i class="menu-icon fa fa-android"></i>
+							<span class="menu-text">AI助手 </span>
+						</a>
+
+						<b class="arrow"></b>
+					</li>
+					
+					
+					
+					
+
+						
+						<li>
+						
+							<a href="contests.do">
+								<i class="menu-icon fa fa-desktop"></i>
+								<span class="menu-text">测试列表</span>
+							</a>
+	
+							<b class="arrow"></b>
+						</li>
+					
+					
+					
+					
+				</ul><!-- /.nav-list -->
+				<div class="sidebar-toggle sidebar-collapse" id="sidebar-collapse">
+					<i id="sidebar-toggle-icon" class="ace-icon fa fa-angle-double-left ace-save-state" data-icon1="ace-icon fa fa-angle-double-left" data-icon2="ace-icon fa fa-angle-double-right"></i>
+				</div>
+		</div>
+
+			
+			<div class="main-content">
+				<div class="main-content-inner">
+					<div class="breadcrumbs ace-save-state" id="breadcrumbs">
+						<ul class="breadcrumb">
+							<li>
+								<i class="ace-icon fa fa-home home-icon"></i>
+								<a href="#">Home</a>
+							</li>
+
+							<li class="active">dashboard</li>
+						</ul><!-- /.breadcrumb -->
+
+						<div class="nav-search" id="nav-search">
+							<form class="form-search">
+								<span class="input-icon">
+									<input type="text" placeholder="Search ..." class="nav-search-input" id="nav-search-input" autocomplete="off" />
+									<i class="ace-icon fa fa-search nav-search-icon"></i>
+								</span>
+							</form>
+						</div><!-- /.nav-search -->
+					</div>
+
+					
+					<div class="page-content">
+						<div class="ace-settings-container" id="ace-settings-container">
+	<div class="btn btn-app btn-xs btn-warning ace-settings-btn" id="ace-settings-btn">
+								<i class="ace-icon fa fa-cog bigger-130"></i>
+							</div>
+
+							<div class="ace-settings-box clearfix" id="ace-settings-box">
+								<div class="pull-left width-50">
+									<div class="ace-settings-item">
+										<div class="pull-left">
+											<select id="skin-colorpicker" class="hide">
+												<option data-skin="no-skin" value="#438EB9">#438EB9</option>
+												<option data-skin="skin-1" value="#222A2D">#222A2D</option>
+												<option data-skin="skin-2" value="#C6487E">#C6487E</option>
+												<option data-skin="skin-3" value="#D0D0D0">#D0D0D0</option>
+											</select>
+										</div>
+										<span>&nbsp; Choose Skin</span>
+									</div>
+
+									<div class="ace-settings-item">
+										<input type="checkbox" class="ace ace-checkbox-2 ace-save-state" id="ace-settings-navbar" autocomplete="off" />
+										<label class="lbl" for="ace-settings-navbar"> Fixed Navbar</label>
+									</div>
+
+									<div class="ace-settings-item">
+										<input type="checkbox" class="ace ace-checkbox-2 ace-save-state" id="ace-settings-sidebar" autocomplete="off" />
+										<label class="lbl" for="ace-settings-sidebar"> Fixed Sidebar</label>
+									</div>
+
+									<div class="ace-settings-item">
+										<input type="checkbox" class="ace ace-checkbox-2 ace-save-state" id="ace-settings-breadcrumbs" autocomplete="off" />
+										<label class="lbl" for="ace-settings-breadcrumbs"> Fixed Breadcrumbs</label>
+									</div>
+
+									<div class="ace-settings-item">
+										<input type="checkbox" class="ace ace-checkbox-2" id="ace-settings-rtl" autocomplete="off" />
+										<label class="lbl" for="ace-settings-rtl"> Right To Left (rtl)</label>
+									</div>
+
+									<div class="ace-settings-item">
+										<input type="checkbox" class="ace ace-checkbox-2 ace-save-state" id="ace-settings-add-container" autocomplete="off" />
+										<label class="lbl" for="ace-settings-add-container">
+											Inside
+											<b>.container</b>
+										</label>
+									</div>
+								</div><!-- /.pull-left -->
+
+								<div class="pull-left width-50">
+									<div class="ace-settings-item">
+										<input type="checkbox" class="ace ace-checkbox-2" id="ace-settings-hover" autocomplete="off" />
+										<label class="lbl" for="ace-settings-hover"> Submenu on Hover</label>
+									</div>
+
+									<div class="ace-settings-item">
+										<input type="checkbox" class="ace ace-checkbox-2" id="ace-settings-compact" autocomplete="off" />
+										<label class="lbl" for="ace-settings-compact"> Compact Sidebar</label>
+									</div>
+
+									<div class="ace-settings-item">
+										<input type="checkbox" class="ace ace-checkbox-2" id="ace-settings-highlight" autocomplete="off" />
+										<label class="lbl" for="ace-settings-highlight"> Alt. Active Item</label>
+									</div>
+								</div><!-- /.pull-left -->
+							</div><!-- /.ace-settings-box -->
+						</div><!-- /.ace-settings-container -->
+
+						
+						<div class="page-header">
+							<h1>
+								Dashboard
+								<small>
+									<i class="ace-icon fa fa-angle-double-right"></i>
+									overview &amp; stats
+								</small>
+							</h1>
+						</div><!-- /.page-header -->
+						<div class="row">
+						<div class="widget-header widget-header-small header-color-blue2">
+							<h4 class="widget-title smaller" >
+								<i class="ace-icon fa fa-bar-chart-o bigger-120" data-i18n='dashboard.submit-statistic'>提交情况</i>
+								
+							</h4>
+						</div>
+						</div>
+						
+
+						<div class="row">
+							<div class="col-xs-3 col-sm-3"></div>
+							<div class="col-xs-6 col-sm-6">
+								<div class="input-group">
+									
+									<span class="input-group-addon">
+										<i class="fa fa-calendar bigger-110"></i>
+									</span>
+
+									<input class="form-control" type="text" name="date-range-picker" id="date-range-picker" />
+								</div>
+								
+							</div>
+						</div>
+						<div class="row">
+							<div class="col-xs-12 col-sm-12" id="main" style="height:360px;"></div>
+						</div>
+						
+						<div class="row">
+							<div class="col-xs-12">
+								<!-- PAGE CONTENT BEGINS -->
+								
+								<div class="row">
+									<div class="space-2"></div>
+									<div class="widget-header widget-header-small header-color-blue2">
+										<h4 class="widget-title smaller">
+											<i class="ace-icon fa fa-bar-chart-o bigger-120" data-i18n='dashboard.statistic-info'>统计信息</i>
+											
+										</h4>
+									</div>
+									
+									<div class="col-sm-12 infobox-container">
+										<div class="infobox infobox-green">
+											<div class="infobox-icon">
+												<i class="ace-icon fa fa-comments"></i>
+											</div>
+
+											<div class="infobox-data">
+												<span class="infobox-data-number">33</span>
+												<div class="infobox-content" data-i18n='dashboard.total-submission'>总提交数</div>
+											</div>
+										</div>
+
+										<div class="infobox infobox-blue">
+											<div class="infobox-icon">
+												<i class="ace-icon fa fa-twitter"></i>
+											</div>
+
+											<div class="infobox-data">
+												<span class="infobox-data-number">22</span>
+												<div class="infobox-content" data-i18n='dashboard.correct-submission'>正确提交数</div>
+											</div>
+										</div>
+
+										<div class="infobox infobox-pink">
+											<div class="infobox-icon">
+												<i class="ace-icon fa fa-shopping-cart"></i>
+											</div>
+
+											<div class="infobox-data">
+												<span class="infobox-data-number">14</span>
+												<div class="infobox-content" data-i18n='dashboard.total-contests'>总测试数</div>
+											</div>
+											
+										</div>
+
+										<div class="infobox infobox-red">
+											<div class="infobox-icon">
+												<i class="ace-icon fa fa-flask"></i>
+											</div>
+
+											<div class="infobox-data">
+												<span class="infobox-data-number">9</span>
+												<div class="infobox-content" data-i18n='dashboard.active-contests'>正在进行测试数</div>
+											</div>
+										</div>
+									</div>
+
+									<div class="vspace-12-sm"></div>
+
+
+								</div><!-- /.row -->
+
+								
+
+								
+
+								<!-- PAGE CONTENT ENDS -->
+							</div><!-- /.col -->
+						</div><!-- /.row -->
+					</div><!-- /.page-content -->
+				</div>
+			</div><!-- /.main-content -->
+
+						<div class="footer">
+				<div class="footer-inner">
+					<div class="footer-content">
+						<span class="bigger-120">
+							<span class="blue bolder">XDOJ</span>
+							Application &copy; 2019-2025
+						</span>
+
+						&nbsp; &nbsp;
+						<span class="action-buttons">
+							<a href="#">
+								<i class="ace-icon fa fa-twitter-square light-blue bigger-150"></i>
+							</a>
+
+							<a href="#">
+								<i class="ace-icon fa fa-facebook-square text-primary bigger-150"></i>
+							</a>
+
+							<a href="#">
+								<i class="ace-icon fa fa-rss-square orange bigger-150"></i>
+							</a>
+						</span>
+					</div>
+				</div>
+			</div>
+			<div id="dialog-confirm" class="hide">
+					<div class="space-6"></div>
+
+					<p class="bigger-110 bolder center grey">
+						<i class="ace-icon fa fa-hand-o-right blue bigger-120"></i>
+						Are you sure?
+					</p>
+				</div><!-- #dialog-confirm -->
+			
+		</div><!-- /.main-container -->
+
+		<!-- basic scripts -->
+
+		<!--[if !IE]> -->
+		<script src="/xdoj-ssm/assets/js/jquery-2.1.4.min.js"></script>
+
+		<!-- <![endif]-->
+
+		<!--[if IE]>
+<script src="assets/js/jquery-1.11.3.min.js"></script>
+<![endif]-->
+		<script type="text/javascript">
+			if('ontouchstart' in document.documentElement) document.write("<script src='assets/js/jquery.mobile.custom.min.js'>"+"<"+"/script>");
+		</script>
+		<script src="/xdoj-ssm/assets/js/bootstrap.min.js"></script>
+
+		<!-- page specific plugin scripts -->
+
+		<!--[if lte IE 8]>
+		  <script src="assets/js/excanvas.min.js"></script>
+		<![endif]-->
+		<script src="/xdoj-ssm/assets/js/jquery-ui.custom.min.js"></script>
+		<script src="/xdoj-ssm/assets/js/jquery.ui.touch-punch.min.js"></script>
+		<script src="/xdoj-ssm/assets/js/chosen.jquery.min.js"></script>
+		<script src="/xdoj-ssm/assets/js/moment.min.js"></script>
+		
+		<script src="/xdoj-ssm/assets/js/jquery.easypiechart.min.js"></script>
+		<script src="/xdoj-ssm/assets/js/jquery.sparkline.index.min.js"></script>
+		<script src="/xdoj-ssm/assets/js/jquery.flot.min.js"></script>
+		<script src="/xdoj-ssm/assets/js/jquery.flot.pie.min.js"></script>
+		<script src="/xdoj-ssm/assets/js/jquery.flot.resize.min.js"></script>
+		
+		<script src="/xdoj-ssm/assets/js/daterangepicker.min.js"></script>
+		<!-- ace scripts -->
+		<script src="/xdoj-ssm/assets/js/ace-elements.min.js"></script>
+		<script src="/xdoj-ssm/assets/js/ace.min.js"></script>
+		<!-- echarts scripts -->
+		<script src="/xdoj-ssm/assets/js/echarts.min.js"></script>
+		<!-- inline scripts related to this page -->
+		<script type="text/javascript">
+			var lang='zh_CN';
+			var resources={};
+			var myChart;
+			/*
+			// 初始化多语言功能
+	        document.addEventListener('DOMContentLoaded', () => {
+	        	lang='zh_CN';
+	        	console.log(lang)
+	        	if(lang=='en_US'){
+		        	resources=JSON.parse('');
+		        	console.log(resources);
+		        	//console.log(resources[lang]);
+		        	// 更新所有带有data-i18n属性的元素
+	                document.querySelectorAll('[data-i18n]').forEach(element => {
+	                    const key = element.getAttribute('data-i18n');
+	                    if (resources[lang][key]) {
+	                    	//console.log(resources[lang][key]);
+	                        element.textContent = resources[lang][key];
+	                    }
+	                });
+		        	
+	                $('input[name=date-range-picker]').daterangepicker({
+						'applyClass' : 'btn-sm btn-success',
+						'cancelClass' : 'btn-sm btn-default',
+						locale: {
+							applyLabel: resources[lang]['ok'],//'确定',
+							cancelLabel: resources[lang]['cancel']//'取消',
+						}
+					})
+					.prev().on(ace.click_event, function(){
+						 
+						$(this).next().focus();
+					});
+		        	 var option = {
+		        	series: [
+				          {
+				            name: resources[lang]['dashbord.submission-count'],
+				            type: 'bar',
+				            data: []
+				          }
+				        ]
+				      };
+
+				    // 使用刚指定的配置项和数据显示图表。
+				    myChart.setOption(option);
+	        	}
+	        	
+	        });
+			
+			*/
+			function initEChart(){
+				myChart = echarts.init(document.getElementById('main'));
+
+			    // 指定图表的配置项和数据
+			      var option = {
+			        title: {
+			          //text: '提交情况'
+			        },
+			        tooltip: {},
+			        legend: {
+			          //data: ['提交数']
+			        },
+			        xAxis: {
+			          data: [],
+			          axisLabel: {
+			              interval: 'auto',
+			              //rotate: 45
+			          }
+			        },
+			        yAxis: {},
+			        series: [
+			          {
+			            name: '提交数',
+			            type: 'bar',
+			            data: []
+			          }
+			        ]
+			      };
+
+			      // 使用刚指定的配置项和数据显示图表。
+			      myChart.setOption(option);
+			}
+			function refreshChart(userId,startDate,endDate) {
+				
+			      
+			      $.ajax({
+						url: "/xdoj-ssm/submission/listUserSubmitStatistics.do",
+						type: "post",
+				        //contentType: "application/json",//如果想以json格式把数据提交到后台的话，这个必须有，否则只会当做表单提交
+				        data: {"userId":userId,"startDate":startDate,"endDate":endDate},
+				        dataType: "json",//期待返回的数据类型
+				        traditional:true,
+				        success:function(data){
+				        	//console.log(data);
+				        	myChart.setOption({
+				                xAxis: {
+				                    data: data.categories
+				                },
+				                series: [{
+				                    data: data.data
+				                }]
+				            });
+						},
+						error:function(){
+							alert('request fail');
+						},
+					});
+			}
+			
+			jQuery(function($) {
+				//to translate the daterange picker, please copy the "examples/daterange-fr.js" contents here before initialization
+				
+				$('input[name=date-range-picker]').daterangepicker({
+					'applyClass' : 'btn-sm btn-success',
+					'cancelClass' : 'btn-sm btn-default',
+					locale: {
+						applyLabel: '确定',
+						cancelLabel: '取消',
+					}
+				})
+				.prev().on(ace.click_event, function(){
+					 
+					$(this).next().focus();
+				});
+				
+				$('#date-range-picker').on('apply.daterangepicker', function(ev, picker) {
+				
+  					console.log("apply.daterangepicker");
+  					//startTime=moment().startOf('month').format('YYYY-MM-DD');
+  					//endTime=moment().format('YYYY-MM-DD');
+  					var startDate = picker.startDate.format('YYYY-MM-DD');
+  				    var endDate = picker.endDate.format('YYYY-MM-DD');
+  					console.log(startDate);
+  					console.log(endDate);
+  					refreshChart('26030100003',startDate,endDate); 
+				});
+				
+				$('.easy-pie-chart.percentage').each(function(){
+					var $box = $(this).closest('.infobox');
+					var barColor = $(this).data('color') || (!$box.hasClass('infobox-dark') ? $box.css('color') : 'rgba(255,255,255,0.95)');
+					var trackColor = barColor == 'rgba(255,255,255,0.95)' ? 'rgba(255,255,255,0.25)' : '#E2E2E2';
+					var size = parseInt($(this).data('size')) || 50;
+					$(this).easyPieChart({
+						barColor: barColor,
+						trackColor: trackColor,
+						scaleColor: false,
+						lineCap: 'butt',
+						lineWidth: parseInt(size/10),
+						animate: ace.vars['old_ie'] ? false : 1000,
+						size: size
+					});
+				});
+				initEChart();
+
+				var endDate = moment();
+				var startDate= moment().subtract(7,'days'); 
+				var endDateString = endDate.format('YYYY-MM-DD');
+				var startDateString=startDate.format('YYYY-MM-DD');
+				$('#date-range-picker').data('daterangepicker').setStartDate(startDate.format('MM/DD/YYYY'));
+
+				$('#date-range-picker').data('daterangepicker').setEndDate(endDate.format('MM/DD/YYYY'));
+
+				 
+				// 打印到控制台
+				//console.log(startDateString);
+				//console.log(endDateString);
+				refreshChart('26030100003',startDateString,endDateString); 
+
+			})
+		</script>
+	</body>
+</html>

@@ -1,0 +1,20 @@
+[
+  {
+    "userId": "26030100003",
+    "contestId": 191,
+    "problemId": 510,
+    "id": 409698,
+    "judgementText": "正确",
+    "points": 100.0,
+    "submitTime": "2026-11-08 20:29:31"
+  },
+  {
+    "userId": "26030100003",
+    "contestId": 191,
+    "problemId": 708,
+    "id": 409701,
+    "judgementText": "正确",
+    "points": 100.0,
+    "submitTime": "2026-11-08 20:29:37"
+  }
+]
