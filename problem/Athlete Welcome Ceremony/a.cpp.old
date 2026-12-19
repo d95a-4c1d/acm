@@ -1,0 +1,105 @@
+#include <iostream>
+#include <string>
+#include <algorithm>
+#include <cstring>
+using namespace std;
+
+struct Int
+{
+    static const int P = 1e9 + 7;
+    int x;
+    Int() = default;
+    Int(int a) : x(a) {}
+    friend Int operator+(Int a, Int b) { return {(a.x + b.x) % P}; }
+    friend Int operator-(Int a, Int b) { return {(P + a.x - b.x) % P}; }
+    Int &operator+=(Int a) { return *this = *this + a; }
+    Int &operator-=(Int a) { return *this = *this - a; }
+};
+
+Int buff[2][305][305][305][3];
+Int h[305][305][305];
+
+int main(void)
+{
+    ios::sync_with_stdio(0);
+    cin.tie(0), cout.tie(0);
+    int n, m;
+    cin >> n >> m;
+    string s;
+    cin >> s;
+    auto f = buff[0], g = buff[1];
+    for (int i = 0; i < n; ++i)
+    {
+        if (s[i] != '?')
+        {
+            int pc;
+            for (pc = 0; pc < 3; ++pc)
+                if ("abc"[pc] == s[i])
+                    break;
+            if (i == 0)
+            {
+                f[0][0][0][pc] = 1;
+                goto nxt;
+            }
+            for (int col = 0; col < 3; ++col)
+                if (pc != col)
+                    for (int x = 0; x <= 300; ++x)
+                        for (int y = 0; y <= 300; ++y)
+                            for (int z = 0; z <= 300; ++z)
+                                f[x][y][z][pc] += g[x][y][z][col];
+            goto nxt;
+        }
+
+        if (i == 0)
+        {
+            f[1][0][0][0] = 1;
+            f[0][1][0][1] = 1;
+            f[0][0][1][2] = 1;
+            goto nxt;
+        }
+        for (int x = 0; x <= 300; ++x)
+            for (int y = 0; y <= 300; ++y)
+                for (int z = 0; z <= 300; ++z)
+                    f[x][y + 1][z][1] += g[x][y][z][0],
+                    f[x][y][z + 1][2] += g[x][y][z][0],
+                    f[x + 1][y][z][0] += g[x][y][z][1],
+                    f[x][y][z + 1][2] += g[x][y][z][1],
+                    f[x + 1][y][z][0] += g[x][y][z][2],
+                    f[x][y + 1][z][1] += g[x][y][z][2];
+    nxt:
+        swap(f, g);
+        memset(f, 0, sizeof(buff) / 2);
+    }
+
+    for (int x = 0; x <= 300; ++x)
+        for (int y = 0; y <= 300; ++y)
+            for (int z = 0; z <= 300; ++z)
+                for (int col = 0; col < 3; ++col)
+                    h[x][y][z] += g[x][y][z][col];
+    for (int x = 0; x <= 300; ++x)
+        for (int y = 0; y <= 300; ++y)
+            for (int z = 0; z <= 300; ++z)
+            {
+                if (x - 1 >= 0)
+                    h[x][y][z] += h[x - 1][y][z];
+                if (y - 1 >= 0)
+                    h[x][y][z] += h[x][y - 1][z];
+                if (z - 1 >= 0)
+                    h[x][y][z] += h[x][y][z - 1];
+                if (x - 1 >= 0 && y - 1 >= 0)
+                    h[x][y][z] -= h[x - 1][y - 1][z];
+                if (x - 1 >= 0 && z - 1 >= 0)
+                    h[x][y][z] -= h[x - 1][y][z - 1];
+                if (y - 1 >= 0 && z - 1 >= 0)
+                    h[x][y][z] -= h[x][y - 1][z - 1];
+                if (x - 1 >= 0 && y - 1 >= 0 && z - 1 >= 0)
+                    h[x][y][z] += h[x - 1][y - 1][z - 1];
+            }
+
+    for (int i = 1; i <= m; ++i)
+    {
+        int x, y, z;
+        cin >> x >> y >> z;
+        cout << h[x][y][z].x << '\n';
+    }
+}

@@ -1,0 +1,274 @@
+{
+  "totalCount": 3,
+  "totalpages": 1,
+  "page": 1,
+  "data": [
+    {
+      "classId": "",
+      "contestId": 286,
+      "id": 323834,
+      "judgeTime": "",
+      "judgement": 1,
+      "judgementText": "正确",
+      "jugeId": "",
+      "language": {
+        "compileCmdline": "",
+        "confirmOptions": [
+          {
+            "confirmOption": "程序的运行入口函数是main，main的返回值类型是int，而且main的返回值始终是0",
+            "id": 6,
+            "languageId": 2
+          },
+          {
+            "confirmOption": "程序从标准输入读入数据(使用cin/scanf等读入)，结果输出到标准输出(使用cout/printf等输出)",
+            "id": 7,
+            "languageId": 2
+          },
+          {
+            "confirmOption": "程序中没有“请输入n”之类的输入输出提示，也没有输出中间的结果，所有的输出内容都与题设中的输出格式相对应。",
+            "id": 8,
+            "languageId": 2
+          }
+        ],
+        "creatorId": "",
+        "executeCmdline": "",
+        "exefileSuffix": "",
+        "id": 2,
+        "name": "GNU C/C++"
+      },
+      "languageId": 2,
+      "memory": 0,
+      "points": 100.0,
+      "preprocessResult": 0,
+      "problem": {
+        "acceptSubmit": 0,
+        "category": 0,
+        "categoryName": "数组",
+        "creatorId": "",
+        "difficulty": 0,
+        "id": 3,
+        "ignoreCase": false,
+        "ignoreEmptyLine": false,
+        "ignoreLineLeadingAndTailingSpace": false,
+        "mainProgram": [],
+        "mainProgramName": "",
+        "memoryLimit": 1024,
+        "orderId": 0,
+        "points": 0,
+        "reserveOneSpaceBetweenData": false,
+        "solutionType": 0,
+        "tags": [
+          {
+            "id": 7,
+            "name": "一维数组"
+          },
+          {
+            "id": 6,
+            "name": "排序"
+          },
+          {
+            "id": 3,
+            "name": "循环"
+          },
+          {
+            "id": 2,
+            "name": "分支"
+          }
+        ],
+        "text": [],
+        "textType": "",
+        "timeLimit": 1,
+        "title": "最小差值",
+        "totalSubmit": 0,
+        "visibleForAll": false
+      },
+      "problemId": 3,
+      "sourceCode": [],
+      "sourceCodeObj": {},
+      "sourceCodeStr": "",
+      "sourceFileName": "",
+      "submitTime": "2026-11-03 09:58:33",
+      "time": 0,
+      "userId": "26030100003",
+      "userName": ""
+    },
+    {
+      "classId": "",
+      "contestId": 286,
+      "id": 323804,
+      "judgeTime": "",
+      "judgement": 2,
+      "judgementText": "结果错误",
+      "jugeId": "",
+      "language": {
+        "compileCmdline": "",
+        "confirmOptions": [
+          {
+            "confirmOption": "程序的运行入口函数是main，main的返回值类型是int，而且main的返回值始终是0",
+            "id": 6,
+            "languageId": 2
+          },
+          {
+            "confirmOption": "程序从标准输入读入数据(使用cin/scanf等读入)，结果输出到标准输出(使用cout/printf等输出)",
+            "id": 7,
+            "languageId": 2
+          },
+          {
+            "confirmOption": "程序中没有“请输入n”之类的输入输出提示，也没有输出中间的结果，所有的输出内容都与题设中的输出格式相对应。",
+            "id": 8,
+            "languageId": 2
+          }
+        ],
+        "creatorId": "",
+        "executeCmdline": "",
+        "exefileSuffix": "",
+        "id": 2,
+        "name": "GNU C/C++"
+      },
+      "languageId": 2,
+      "memory": 0,
+      "points": 60.0,
+      "preprocessResult": 0,
+      "problem": {
+        "acceptSubmit": 0,
+        "category": 0,
+        "categoryName": "数组",
+        "creatorId": "",
+        "difficulty": 0,
+        "id": 3,
+        "ignoreCase": false,
+        "ignoreEmptyLine": false,
+        "ignoreLineLeadingAndTailingSpace": false,
+        "mainProgram": [],
+        "mainProgramName": "",
+        "memoryLimit": 1024,
+        "orderId": 0,
+        "points": 0,
+        "reserveOneSpaceBetweenData": false,
+        "solutionType": 0,
+        "tags": [
+          {
+            "id": 7,
+            "name": "一维数组"
+          },
+          {
+            "id": 6,
+            "name": "排序"
+          },
+          {
+            "id": 3,
+            "name": "循环"
+          },
+          {
+            "id": 2,
+            "name": "分支"
+          }
+        ],
+        "text": [],
+        "textType": "",
+        "timeLimit": 1,
+        "title": "最小差值",
+        "totalSubmit": 0,
+        "visibleForAll": false
+      },
+      "problemId": 3,
+      "sourceCode": [],
+      "sourceCodeObj": {},
+      "sourceCodeStr": "",
+      "sourceFileName": "",
+      "submitTime": "2026-11-03 09:55:18",
+      "time": 0,
+      "userId": "26030100003",
+      "userName": ""
+    },
+    {
+      "classId": "",
+      "contestId": 286,
+      "id": 323767,
+      "judgeTime": "",
+      "judgement": 2,
+      "judgementText": "结果错误",
+      "jugeId": "",
+      "language": {
+        "compileCmdline": "",
+        "confirmOptions": [
+          {
+            "confirmOption": "程序的运行入口函数是main，main的返回值类型是int，而且main的返回值始终是0",
+            "id": 6,
+            "languageId": 2
+          },
+          {
+            "confirmOption": "程序从标准输入读入数据(使用cin/scanf等读入)，结果输出到标准输出(使用cout/printf等输出)",
+            "id": 7,
+            "languageId": 2
+          },
+          {
+            "confirmOption": "程序中没有“请输入n”之类的输入输出提示，也没有输出中间的结果，所有的输出内容都与题设中的输出格式相对应。",
+            "id": 8,
+            "languageId": 2
+          }
+        ],
+        "creatorId": "",
+        "executeCmdline": "",
+        "exefileSuffix": "",
+        "id": 2,
+        "name": "GNU C/C++"
+      },
+      "languageId": 2,
+      "memory": 0,
+      "points": 40.0,
+      "preprocessResult": 0,
+      "problem": {
+        "acceptSubmit": 0,
+        "category": 0,
+        "categoryName": "数组",
+        "creatorId": "",
+        "difficulty": 0,
+        "id": 3,
+        "ignoreCase": false,
+        "ignoreEmptyLine": false,
+        "ignoreLineLeadingAndTailingSpace": false,
+        "mainProgram": [],
+        "mainProgramName": "",
+        "memoryLimit": 1024,
+        "orderId": 0,
+        "points": 0,
+        "reserveOneSpaceBetweenData": false,
+        "solutionType": 0,
+        "tags": [
+          {
+            "id": 7,
+            "name": "一维数组"
+          },
+          {
+            "id": 6,
+            "name": "排序"
+          },
+          {
+            "id": 3,
+            "name": "循环"
+          },
+          {
+            "id": 2,
+            "name": "分支"
+          }
+        ],
+        "text": [],
+        "textType": "",
+        "timeLimit": 1,
+        "title": "最小差值",
+        "totalSubmit": 0,
+        "visibleForAll": false
+      },
+      "problemId": 3,
+      "sourceCode": [],
+      "sourceCodeObj": {},
+      "sourceCodeStr": "",
+      "sourceFileName": "",
+      "submitTime": "2026-11-03 09:52:33",
+      "time": 0,
+      "userId": "26030100003",
+      "userName": ""
+    }
+  ]
+}

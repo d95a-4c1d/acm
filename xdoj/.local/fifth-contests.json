@@ -1,0 +1,693 @@
+{
+  "totalCount": 14,
+  "totalpages": 1,
+  "page": 1,
+  "data": [
+    {
+      "active": true,
+      "classes": [],
+      "creatorId": "5068",
+      "description": "基本计算练习",
+      "endTime": "2026-10-20 23:59:00",
+      "id": 69,
+      "judging": false,
+      "languages": [
+        {
+          "compileCmdline": "gcc.exe {srcfile} -lstdc++  -std=c++17 -o {basename}.exe",
+          "confirmOptions": [
+            {
+              "confirmOption": "程序的运行入口函数是main，main的返回值类型是int，而且main的返回值始终是0",
+              "id": 6,
+              "languageId": 2
+            },
+            {
+              "confirmOption": "程序从标准输入读入数据(使用cin/scanf等读入)，结果输出到标准输出(使用cout/printf等输出)",
+              "id": 7,
+              "languageId": 2
+            },
+            {
+              "confirmOption": "程序中没有“请输入n”之类的输入输出提示，也没有输出中间的结果，所有的输出内容都与题设中的输出格式相对应。",
+              "id": 8,
+              "languageId": 2
+            }
+          ],
+          "creatorId": "",
+          "executeCmdline": "{exepath}{basename}.exe",
+          "exefileSuffix": ".exe",
+          "id": 2,
+          "name": "GNU C/C++"
+        }
+      ],
+      "maxOutputLines": 0,
+      "maxOutputSize": 10,
+      "penaltyTime": 10,
+      "problems": [],
+      "running": false,
+      "showRankList": true,
+      "startTime": "2026-09-21 00:00:00",
+      "started": true,
+      "status": 1,
+      "statusString": "Ready",
+      "timeBeforeStopJudge": 0,
+      "title": "第一次上机",
+      "type": 0
+    },
+    {
+      "active": true,
+      "classes": [],
+      "creatorId": "5068",
+      "description": "基本计算练习",
+      "endTime": "2027-01-24 23:59:00",
+      "id": 70,
+      "judging": true,
+      "languages": [
+        {
+          "compileCmdline": "gcc.exe {srcfile} -lstdc++  -std=c++17 -o {basename}.exe",
+          "confirmOptions": [
+            {
+              "confirmOption": "程序的运行入口函数是main，main的返回值类型是int，而且main的返回值始终是0",
+              "id": 6,
+              "languageId": 2
+            },
+            {
+              "confirmOption": "程序从标准输入读入数据(使用cin/scanf等读入)，结果输出到标准输出(使用cout/printf等输出)",
+              "id": 7,
+              "languageId": 2
+            },
+            {
+              "confirmOption": "程序中没有“请输入n”之类的输入输出提示，也没有输出中间的结果，所有的输出内容都与题设中的输出格式相对应。",
+              "id": 8,
+              "languageId": 2
+            }
+          ],
+          "creatorId": "",
+          "executeCmdline": "{exepath}{basename}.exe",
+          "exefileSuffix": ".exe",
+          "id": 2,
+          "name": "GNU C/C++"
+        }
+      ],
+      "maxOutputLines": 0,
+      "maxOutputSize": 10,
+      "penaltyTime": 10,
+      "problems": [],
+      "running": true,
+      "showRankList": true,
+      "startTime": "2026-09-21 00:00:00",
+      "started": true,
+      "status": 1,
+      "statusString": "Ready",
+      "timeBeforeStopJudge": 0,
+      "title": "第一次练习",
+      "type": 0
+    },
+    {
+      "active": true,
+      "classes": [],
+      "creatorId": "5068",
+      "description": "流程控制",
+      "endTime": "2026-11-08 23:59:00",
+      "id": 191,
+      "judging": false,
+      "languages": [
+        {
+          "compileCmdline": "gcc.exe {srcfile} -lstdc++  -std=c++17 -o {basename}.exe",
+          "confirmOptions": [
+            {
+              "confirmOption": "程序的运行入口函数是main，main的返回值类型是int，而且main的返回值始终是0",
+              "id": 6,
+              "languageId": 2
+            },
+            {
+              "confirmOption": "程序从标准输入读入数据(使用cin/scanf等读入)，结果输出到标准输出(使用cout/printf等输出)",
+              "id": 7,
+              "languageId": 2
+            },
+            {
+              "confirmOption": "程序中没有“请输入n”之类的输入输出提示，也没有输出中间的结果，所有的输出内容都与题设中的输出格式相对应。",
+              "id": 8,
+              "languageId": 2
+            }
+          ],
+          "creatorId": "",
+          "executeCmdline": "{exepath}{basename}.exe",
+          "exefileSuffix": ".exe",
+          "id": 2,
+          "name": "GNU C/C++"
+        }
+      ],
+      "maxOutputLines": 0,
+      "maxOutputSize": 10,
+      "penaltyTime": 10,
+      "problems": [],
+      "running": false,
+      "showRankList": true,
+      "startTime": "2026-10-10 00:00:00",
+      "started": true,
+      "status": 1,
+      "statusString": "Ready",
+      "timeBeforeStopJudge": 0,
+      "title": "第二次上机",
+      "type": 0
+    },
+    {
+      "active": true,
+      "classes": [],
+      "creatorId": "5068",
+      "description": "流程控制",
+      "endTime": "2027-01-24 23:59:00",
+      "id": 192,
+      "judging": true,
+      "languages": [
+        {
+          "compileCmdline": "gcc.exe {srcfile} -lstdc++  -std=c++17 -o {basename}.exe",
+          "confirmOptions": [
+            {
+              "confirmOption": "程序的运行入口函数是main，main的返回值类型是int，而且main的返回值始终是0",
+              "id": 6,
+              "languageId": 2
+            },
+            {
+              "confirmOption": "程序从标准输入读入数据(使用cin/scanf等读入)，结果输出到标准输出(使用cout/printf等输出)",
+              "id": 7,
+              "languageId": 2
+            },
+            {
+              "confirmOption": "程序中没有“请输入n”之类的输入输出提示，也没有输出中间的结果，所有的输出内容都与题设中的输出格式相对应。",
+              "id": 8,
+              "languageId": 2
+            }
+          ],
+          "creatorId": "",
+          "executeCmdline": "{exepath}{basename}.exe",
+          "exefileSuffix": ".exe",
+          "id": 2,
+          "name": "GNU C/C++"
+        }
+      ],
+      "maxOutputLines": 0,
+      "maxOutputSize": 10,
+      "penaltyTime": 10,
+      "problems": [],
+      "running": true,
+      "showRankList": true,
+      "startTime": "2026-10-10 00:00:00",
+      "started": true,
+      "status": 1,
+      "statusString": "Ready",
+      "timeBeforeStopJudge": 0,
+      "title": "第二次练习",
+      "type": 0
+    },
+    {
+      "active": true,
+      "classes": [],
+      "creatorId": "5068",
+      "description": "函数与递归",
+      "endTime": "2026-11-29 23:59:00",
+      "id": 283,
+      "judging": false,
+      "languages": [
+        {
+          "compileCmdline": "gcc.exe {srcfile} -lstdc++  -std=c++17 -o {basename}.exe",
+          "confirmOptions": [
+            {
+              "confirmOption": "程序的运行入口函数是main，main的返回值类型是int，而且main的返回值始终是0",
+              "id": 6,
+              "languageId": 2
+            },
+            {
+              "confirmOption": "程序从标准输入读入数据(使用cin/scanf等读入)，结果输出到标准输出(使用cout/printf等输出)",
+              "id": 7,
+              "languageId": 2
+            },
+            {
+              "confirmOption": "程序中没有“请输入n”之类的输入输出提示，也没有输出中间的结果，所有的输出内容都与题设中的输出格式相对应。",
+              "id": 8,
+              "languageId": 2
+            }
+          ],
+          "creatorId": "",
+          "executeCmdline": "{exepath}{basename}.exe",
+          "exefileSuffix": ".exe",
+          "id": 2,
+          "name": "GNU C/C++"
+        }
+      ],
+      "maxOutputLines": 0,
+      "maxOutputSize": 10,
+      "penaltyTime": 10,
+      "problems": [],
+      "running": false,
+      "showRankList": true,
+      "startTime": "2026-10-17 00:00:00",
+      "started": true,
+      "status": 1,
+      "statusString": "Ready",
+      "timeBeforeStopJudge": 0,
+      "title": "第四次上机（新）",
+      "type": 0
+    },
+    {
+      "active": true,
+      "classes": [],
+      "creatorId": "5068",
+      "description": "函数与递归",
+      "endTime": "2027-01-24 23:59:00",
+      "id": 285,
+      "judging": true,
+      "languages": [
+        {
+          "compileCmdline": "gcc.exe {srcfile} -lstdc++  -std=c++17 -o {basename}.exe",
+          "confirmOptions": [
+            {
+              "confirmOption": "程序的运行入口函数是main，main的返回值类型是int，而且main的返回值始终是0",
+              "id": 6,
+              "languageId": 2
+            },
+            {
+              "confirmOption": "程序从标准输入读入数据(使用cin/scanf等读入)，结果输出到标准输出(使用cout/printf等输出)",
+              "id": 7,
+              "languageId": 2
+            },
+            {
+              "confirmOption": "程序中没有“请输入n”之类的输入输出提示，也没有输出中间的结果，所有的输出内容都与题设中的输出格式相对应。",
+              "id": 8,
+              "languageId": 2
+            }
+          ],
+          "creatorId": "",
+          "executeCmdline": "{exepath}{basename}.exe",
+          "exefileSuffix": ".exe",
+          "id": 2,
+          "name": "GNU C/C++"
+        }
+      ],
+      "maxOutputLines": 0,
+      "maxOutputSize": 10,
+      "penaltyTime": 10,
+      "problems": [],
+      "running": true,
+      "showRankList": true,
+      "startTime": "2026-10-17 00:00:00",
+      "started": true,
+      "status": 1,
+      "statusString": "Ready",
+      "timeBeforeStopJudge": 0,
+      "title": "第四次练习（新）",
+      "type": 0
+    },
+    {
+      "active": true,
+      "classes": [],
+      "creatorId": "5068",
+      "description": "数组",
+      "endTime": "2026-11-29 23:59:00",
+      "id": 286,
+      "judging": false,
+      "languages": [
+        {
+          "compileCmdline": "gcc.exe {srcfile} -lstdc++  -std=c++17 -o {basename}.exe",
+          "confirmOptions": [
+            {
+              "confirmOption": "程序的运行入口函数是main，main的返回值类型是int，而且main的返回值始终是0",
+              "id": 6,
+              "languageId": 2
+            },
+            {
+              "confirmOption": "程序从标准输入读入数据(使用cin/scanf等读入)，结果输出到标准输出(使用cout/printf等输出)",
+              "id": 7,
+              "languageId": 2
+            },
+            {
+              "confirmOption": "程序中没有“请输入n”之类的输入输出提示，也没有输出中间的结果，所有的输出内容都与题设中的输出格式相对应。",
+              "id": 8,
+              "languageId": 2
+            }
+          ],
+          "creatorId": "",
+          "executeCmdline": "{exepath}{basename}.exe",
+          "exefileSuffix": ".exe",
+          "id": 2,
+          "name": "GNU C/C++"
+        }
+      ],
+      "maxOutputLines": 0,
+      "maxOutputSize": 10,
+      "penaltyTime": 10,
+      "problems": [],
+      "running": false,
+      "showRankList": true,
+      "startTime": "2026-10-22 00:00:00",
+      "started": true,
+      "status": 1,
+      "statusString": "Ready",
+      "timeBeforeStopJudge": 0,
+      "title": "第三次上机（新）",
+      "type": 0
+    },
+    {
+      "active": true,
+      "classes": [],
+      "creatorId": "5068",
+      "description": "数组",
+      "endTime": "2027-01-24 23:59:00",
+      "id": 287,
+      "judging": true,
+      "languages": [
+        {
+          "compileCmdline": "gcc.exe {srcfile} -lstdc++  -std=c++17 -o {basename}.exe",
+          "confirmOptions": [
+            {
+              "confirmOption": "程序的运行入口函数是main，main的返回值类型是int，而且main的返回值始终是0",
+              "id": 6,
+              "languageId": 2
+            },
+            {
+              "confirmOption": "程序从标准输入读入数据(使用cin/scanf等读入)，结果输出到标准输出(使用cout/printf等输出)",
+              "id": 7,
+              "languageId": 2
+            },
+            {
+              "confirmOption": "程序中没有“请输入n”之类的输入输出提示，也没有输出中间的结果，所有的输出内容都与题设中的输出格式相对应。",
+              "id": 8,
+              "languageId": 2
+            }
+          ],
+          "creatorId": "",
+          "executeCmdline": "{exepath}{basename}.exe",
+          "exefileSuffix": ".exe",
+          "id": 2,
+          "name": "GNU C/C++"
+        }
+      ],
+      "maxOutputLines": 0,
+      "maxOutputSize": 10,
+      "penaltyTime": 10,
+      "problems": [],
+      "running": true,
+      "showRankList": true,
+      "startTime": "2026-10-22 00:00:00",
+      "started": true,
+      "status": 1,
+      "statusString": "Ready",
+      "timeBeforeStopJudge": 0,
+      "title": "第三次练习（新）",
+      "type": 0
+    },
+    {
+      "active": true,
+      "classes": [],
+      "creatorId": "5068",
+      "description": "字符串处理",
+      "endTime": "2026-12-06 23:59:00",
+      "id": 288,
+      "judging": true,
+      "languages": [
+        {
+          "compileCmdline": "gcc.exe {srcfile} -lstdc++  -std=c++17 -o {basename}.exe",
+          "confirmOptions": [
+            {
+              "confirmOption": "程序的运行入口函数是main，main的返回值类型是int，而且main的返回值始终是0",
+              "id": 6,
+              "languageId": 2
+            },
+            {
+              "confirmOption": "程序从标准输入读入数据(使用cin/scanf等读入)，结果输出到标准输出(使用cout/printf等输出)",
+              "id": 7,
+              "languageId": 2
+            },
+            {
+              "confirmOption": "程序中没有“请输入n”之类的输入输出提示，也没有输出中间的结果，所有的输出内容都与题设中的输出格式相对应。",
+              "id": 8,
+              "languageId": 2
+            }
+          ],
+          "creatorId": "",
+          "executeCmdline": "{exepath}{basename}.exe",
+          "exefileSuffix": ".exe",
+          "id": 2,
+          "name": "GNU C/C++"
+        }
+      ],
+      "maxOutputLines": 0,
+      "maxOutputSize": 10,
+      "penaltyTime": 10,
+      "problems": [],
+      "running": true,
+      "showRankList": true,
+      "startTime": "2026-10-31 00:00:00",
+      "started": true,
+      "status": 1,
+      "statusString": "Ready",
+      "timeBeforeStopJudge": 0,
+      "title": "第五次上机",
+      "type": 0
+    },
+    {
+      "active": true,
+      "classes": [],
+      "creatorId": "5068",
+      "description": "字符串",
+      "endTime": "2027-01-24 23:59:00",
+      "id": 289,
+      "judging": true,
+      "languages": [
+        {
+          "compileCmdline": "gcc.exe {srcfile} -lstdc++  -std=c++17 -o {basename}.exe",
+          "confirmOptions": [
+            {
+              "confirmOption": "程序的运行入口函数是main，main的返回值类型是int，而且main的返回值始终是0",
+              "id": 6,
+              "languageId": 2
+            },
+            {
+              "confirmOption": "程序从标准输入读入数据(使用cin/scanf等读入)，结果输出到标准输出(使用cout/printf等输出)",
+              "id": 7,
+              "languageId": 2
+            },
+            {
+              "confirmOption": "程序中没有“请输入n”之类的输入输出提示，也没有输出中间的结果，所有的输出内容都与题设中的输出格式相对应。",
+              "id": 8,
+              "languageId": 2
+            }
+          ],
+          "creatorId": "",
+          "executeCmdline": "{exepath}{basename}.exe",
+          "exefileSuffix": ".exe",
+          "id": 2,
+          "name": "GNU C/C++"
+        }
+      ],
+      "maxOutputLines": 0,
+      "maxOutputSize": 10,
+      "penaltyTime": 10,
+      "problems": [],
+      "running": true,
+      "showRankList": true,
+      "startTime": "2026-10-31 00:00:00",
+      "started": true,
+      "status": 1,
+      "statusString": "Ready",
+      "timeBeforeStopJudge": 0,
+      "title": "第五次练习",
+      "type": 0
+    },
+    {
+      "active": true,
+      "classes": [],
+      "creatorId": "5068",
+      "description": "指针",
+      "endTime": "2026-12-13 23:59:00",
+      "id": 469,
+      "judging": true,
+      "languages": [
+        {
+          "compileCmdline": "gcc.exe {srcfile} -lstdc++  -std=c++17 -o {basename}.exe",
+          "confirmOptions": [
+            {
+              "confirmOption": "程序的运行入口函数是main，main的返回值类型是int，而且main的返回值始终是0",
+              "id": 6,
+              "languageId": 2
+            },
+            {
+              "confirmOption": "程序从标准输入读入数据(使用cin/scanf等读入)，结果输出到标准输出(使用cout/printf等输出)",
+              "id": 7,
+              "languageId": 2
+            },
+            {
+              "confirmOption": "程序中没有“请输入n”之类的输入输出提示，也没有输出中间的结果，所有的输出内容都与题设中的输出格式相对应。",
+              "id": 8,
+              "languageId": 2
+            }
+          ],
+          "creatorId": "",
+          "executeCmdline": "{exepath}{basename}.exe",
+          "exefileSuffix": ".exe",
+          "id": 2,
+          "name": "GNU C/C++"
+        }
+      ],
+      "maxOutputLines": 0,
+      "maxOutputSize": 10,
+      "penaltyTime": 10,
+      "problems": [],
+      "running": true,
+      "showRankList": true,
+      "startTime": "2026-11-07 00:00:00",
+      "started": true,
+      "status": 1,
+      "statusString": "Ready",
+      "timeBeforeStopJudge": 0,
+      "title": "第六次上机",
+      "type": 0
+    },
+    {
+      "active": true,
+      "classes": [],
+      "creatorId": "5068",
+      "description": "指针",
+      "endTime": "2027-01-24 23:59:00",
+      "id": 470,
+      "judging": true,
+      "languages": [
+        {
+          "compileCmdline": "gcc.exe {srcfile} -lstdc++  -std=c++17 -o {basename}.exe",
+          "confirmOptions": [
+            {
+              "confirmOption": "程序的运行入口函数是main，main的返回值类型是int，而且main的返回值始终是0",
+              "id": 6,
+              "languageId": 2
+            },
+            {
+              "confirmOption": "程序从标准输入读入数据(使用cin/scanf等读入)，结果输出到标准输出(使用cout/printf等输出)",
+              "id": 7,
+              "languageId": 2
+            },
+            {
+              "confirmOption": "程序中没有“请输入n”之类的输入输出提示，也没有输出中间的结果，所有的输出内容都与题设中的输出格式相对应。",
+              "id": 8,
+              "languageId": 2
+            }
+          ],
+          "creatorId": "",
+          "executeCmdline": "{exepath}{basename}.exe",
+          "exefileSuffix": ".exe",
+          "id": 2,
+          "name": "GNU C/C++"
+        }
+      ],
+      "maxOutputLines": 0,
+      "maxOutputSize": 10,
+      "penaltyTime": 10,
+      "problems": [],
+      "running": true,
+      "showRankList": true,
+      "startTime": "2026-11-07 00:00:00",
+      "started": true,
+      "status": 1,
+      "statusString": "Ready",
+      "timeBeforeStopJudge": 0,
+      "title": "第六次练习",
+      "type": 0
+    },
+    {
+      "active": true,
+      "classes": [],
+      "creatorId": "5068",
+      "description": "结构体",
+      "endTime": "2026-12-27 23:59:00",
+      "id": 471,
+      "judging": true,
+      "languages": [
+        {
+          "compileCmdline": "gcc.exe {srcfile} -lstdc++  -std=c++17 -o {basename}.exe",
+          "confirmOptions": [
+            {
+              "confirmOption": "程序的运行入口函数是main，main的返回值类型是int，而且main的返回值始终是0",
+              "id": 6,
+              "languageId": 2
+            },
+            {
+              "confirmOption": "程序从标准输入读入数据(使用cin/scanf等读入)，结果输出到标准输出(使用cout/printf等输出)",
+              "id": 7,
+              "languageId": 2
+            },
+            {
+              "confirmOption": "程序中没有“请输入n”之类的输入输出提示，也没有输出中间的结果，所有的输出内容都与题设中的输出格式相对应。",
+              "id": 8,
+              "languageId": 2
+            }
+          ],
+          "creatorId": "",
+          "executeCmdline": "{exepath}{basename}.exe",
+          "exefileSuffix": ".exe",
+          "id": 2,
+          "name": "GNU C/C++"
+        }
+      ],
+      "maxOutputLines": 0,
+      "maxOutputSize": 10,
+      "penaltyTime": 10,
+      "problems": [],
+      "running": true,
+      "showRankList": true,
+      "startTime": "2026-11-21 00:00:00",
+      "started": true,
+      "status": 1,
+      "statusString": "Ready",
+      "timeBeforeStopJudge": 0,
+      "title": "第七次上机",
+      "type": 0
+    },
+    {
+      "active": true,
+      "classes": [],
+      "creatorId": "5068",
+      "description": "结构体",
+      "endTime": "2027-01-24 23:59:00",
+      "id": 472,
+      "judging": true,
+      "languages": [
+        {
+          "compileCmdline": "gcc.exe {srcfile} -lstdc++  -std=c++17 -o {basename}.exe",
+          "confirmOptions": [
+            {
+              "confirmOption": "程序的运行入口函数是main，main的返回值类型是int，而且main的返回值始终是0",
+              "id": 6,
+              "languageId": 2
+            },
+            {
+              "confirmOption": "程序从标准输入读入数据(使用cin/scanf等读入)，结果输出到标准输出(使用cout/printf等输出)",
+              "id": 7,
+              "languageId": 2
+            },
+            {
+              "confirmOption": "程序中没有“请输入n”之类的输入输出提示，也没有输出中间的结果，所有的输出内容都与题设中的输出格式相对应。",
+              "id": 8,
+              "languageId": 2
+            }
+          ],
+          "creatorId": "",
+          "executeCmdline": "{exepath}{basename}.exe",
+          "exefileSuffix": ".exe",
+          "id": 2,
+          "name": "GNU C/C++"
+        }
+      ],
+      "maxOutputLines": 0,
+      "maxOutputSize": 10,
+      "penaltyTime": 10,
+      "problems": [],
+      "running": true,
+      "showRankList": true,
+      "startTime": "2026-11-21 00:00:00",
+      "started": true,
+      "status": 1,
+      "statusString": "Ready",
+      "timeBeforeStopJudge": 0,
+      "title": "第七次练习",
+      "type": 0
+    }
+  ]
+}

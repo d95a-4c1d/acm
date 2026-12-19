@@ -1,0 +1,121 @@
+{"time": "2026-11-03T10:28:02+08:00", "event": "submitting", "contestId": 191, "problemId": 116}
+{"time": "2026-11-03T10:28:02+08:00", "event": "submit_response", "problemId": 116, "response": {"code": 0, "info": "success"}}
+{"time": "2026-11-03T10:28:12+08:00", "event": "judged", "contestId": 191, "problemId": 116, "submissionId": 324029, "judgement": "正确", "points": 100.0, "variant": "original"}
+{"time": "2026-11-03T10:38:17+08:00", "event": "submitting", "contestId": 191, "problemId": 399}
+{"time": "2026-11-03T10:38:17+08:00", "event": "submit_response", "problemId": 399, "response": {"code": 0, "info": "success"}}
+{"time": "2026-11-03T10:38:27+08:00", "event": "judged", "contestId": 191, "problemId": 399, "submissionId": 324104, "judgement": "结果错误", "points": 50.0, "variant": "original"}
+{"time": "2026-11-03T10:39:22+08:00", "event": "submitting", "contestId": 191, "problemId": 399}
+{"time": "2026-11-03T10:39:22+08:00", "event": "submit_response", "problemId": 399, "response": {"code": 0, "info": "success"}}
+{"time": "2026-11-03T10:39:32+08:00", "event": "judged", "contestId": 191, "problemId": 399, "submissionId": 324116, "judgement": "结果错误", "points": 50.0, "variant": "digit_space"}
+{"time": "2026-11-03T10:40:27+08:00", "event": "submitting", "contestId": 191, "problemId": 399}
+{"time": "2026-11-03T10:40:27+08:00", "event": "submit_response", "problemId": 399, "response": {"code": 0, "info": "success"}}
+{"time": "2026-11-03T10:40:38+08:00", "event": "judged", "contestId": 191, "problemId": 399, "submissionId": 324125, "judgement": "结果错误", "points": 50.0, "variant": "space"}
+{"time": "2026-11-03T10:41:33+08:00", "event": "submitting", "contestId": 191, "problemId": 399}
+{"time": "2026-11-03T10:41:33+08:00", "event": "submit_response", "problemId": 399, "response": {"code": 0, "info": "success"}}
+{"time": "2026-11-03T10:41:43+08:00", "event": "judged", "contestId": 191, "problemId": 399, "submissionId": 324133, "judgement": "正确", "points": 100.0, "variant": "gbk"}
+{"time": "2026-11-03T10:51:48+08:00", "event": "submitting", "contestId": 191, "problemId": 400}
+{"time": "2026-11-03T10:51:48+08:00", "event": "submit_response", "problemId": 400, "response": {"code": 0, "info": "success"}}
+{"time": "2026-11-03T10:51:58+08:00", "event": "judged", "contestId": 191, "problemId": 400, "submissionId": 324260, "judgement": "正确", "points": 100.0, "variant": "original"}
+{"time": "2026-11-03T11:02:03+08:00", "event": "submitting", "contestId": 191, "problemId": 426}
+{"time": "2026-11-03T11:02:04+08:00", "event": "submit_response", "problemId": 426, "response": {"code": 0, "info": "success"}}
+{"time": "2026-11-03T11:02:14+08:00", "event": "judged", "contestId": 191, "problemId": 426, "submissionId": 324387, "judgement": "结果错误", "points": 33.0, "variant": "original"}
+{"time": "2026-11-03T11:03:09+08:00", "event": "submitting", "contestId": 191, "problemId": 426}
+{"time": "2026-11-03T11:03:09+08:00", "event": "submit_response", "problemId": 426, "response": {"code": 0, "info": "success"}}
+{"time": "2026-11-03T11:03:19+08:00", "event": "judged", "contestId": 191, "problemId": 426, "submissionId": 324408, "judgement": "正确", "points": 100.0, "variant": "gbk"}
+{"time": "2026-11-03T11:13:24+08:00", "event": "submitting", "contestId": 191, "problemId": 427}
+{"time": "2026-11-03T11:13:24+08:00", "event": "submit_response", "problemId": 427, "response": {"code": 0, "info": "success"}}
+{"time": "2026-11-03T11:13:34+08:00", "event": "judged", "contestId": 191, "problemId": 427, "submissionId": 324570, "judgement": "正确", "points": 100.0, "variant": "original"}
+{"time": "2026-11-03T11:23:40+08:00", "event": "submitting", "contestId": 191, "problemId": 429}
+{"time": "2026-11-03T11:23:40+08:00", "event": "submit_response", "problemId": 429, "response": {"code": 0, "info": "success"}}
+{"time": "2026-11-03T11:23:50+08:00", "event": "judged", "contestId": 191, "problemId": 429, "submissionId": 324724, "judgement": "正确", "points": 100.0, "variant": "original"}
+{"time": "2026-11-03T11:33:55+08:00", "event": "submitting", "contestId": 191, "problemId": 507}
+{"time": "2026-11-03T11:33:55+08:00", "event": "submit_response", "problemId": 507, "response": {"code": 0, "info": "success"}}
+{"time": "2026-11-03T11:34:06+08:00", "event": "judged", "contestId": 191, "problemId": 507, "submissionId": 324871, "judgement": "正确", "points": 100.0, "variant": "original"}
+{"time": "2026-11-03T11:44:11+08:00", "event": "submitting", "contestId": 286, "problemId": 38}
+{"time": "2026-11-03T11:44:11+08:00", "event": "submit_response", "problemId": 38, "response": {"code": 0, "info": "success"}}
+{"time": "2026-11-03T11:44:21+08:00", "event": "judged", "contestId": 286, "problemId": 38, "submissionId": 325012, "judgement": "正确", "points": 100.0, "variant": "original"}
+{"time": "2026-11-03T11:54:26+08:00", "event": "submitting", "contestId": 286, "problemId": 39}
+{"time": "2026-11-03T11:54:26+08:00", "event": "submit_response", "problemId": 39, "response": {"code": 0, "info": "success"}}
+{"time": "2026-11-03T11:54:36+08:00", "event": "judged", "contestId": 286, "problemId": 39, "submissionId": 325119, "judgement": "正确", "points": 100.0, "variant": "original"}
+{"time": "2026-11-03T12:04:41+08:00", "event": "submitting", "contestId": 286, "problemId": 40}
+{"time": "2026-11-03T12:04:41+08:00", "event": "submit_response", "problemId": 40, "response": {"code": 0, "info": "success"}}
+{"time": "2026-11-03T12:04:52+08:00", "event": "judged", "contestId": 286, "problemId": 40, "submissionId": 325194, "judgement": "正确", "points": 100.0, "variant": "original"}
+{"time": "2026-11-03T12:14:57+08:00", "event": "submitting", "contestId": 286, "problemId": 75}
+{"time": "2026-11-03T12:14:57+08:00", "event": "submit_response", "problemId": 75, "response": {"code": 0, "info": "success"}}
+{"time": "2026-11-03T12:15:07+08:00", "event": "judged", "contestId": 286, "problemId": 75, "submissionId": 325245, "judgement": "正确", "points": 100.0, "variant": "original"}
+{"time": "2026-11-03T12:25:12+08:00", "event": "submitting", "contestId": 286, "problemId": 83}
+{"time": "2026-11-03T12:25:12+08:00", "event": "submit_response", "problemId": 83, "response": {"code": 0, "info": "success"}}
+{"time": "2026-11-03T12:25:22+08:00", "event": "judged", "contestId": 286, "problemId": 83, "submissionId": 325300, "judgement": "正确", "points": 100.0, "variant": "original"}
+{"time": "2026-11-03T12:35:27+08:00", "event": "submitting", "contestId": 286, "problemId": 239}
+{"time": "2026-11-03T12:35:27+08:00", "event": "submit_response", "problemId": 239, "response": {"code": 0, "info": "success"}}
+{"time": "2026-11-03T12:35:38+08:00", "event": "judged", "contestId": 286, "problemId": 239, "submissionId": 325357, "judgement": "正确", "points": 100.0, "variant": "original"}
+{"time": "2026-11-03T12:45:43+08:00", "event": "submitting", "contestId": 286, "problemId": 382}
+{"time": "2026-11-03T12:45:43+08:00", "event": "submit_response", "problemId": 382, "response": {"code": 0, "info": "success"}}
+{"time": "2026-11-03T12:45:53+08:00", "event": "judged", "contestId": 286, "problemId": 382, "submissionId": 325412, "judgement": "正确", "points": 100.0, "variant": "original"}
+{"time": "2026-11-03T12:55:58+08:00", "event": "submitting", "contestId": 286, "problemId": 393}
+{"time": "2026-11-03T12:55:58+08:00", "event": "submit_response", "problemId": 393, "response": {"code": 0, "info": "success"}}
+{"time": "2026-11-03T12:56:08+08:00", "event": "judged", "contestId": 286, "problemId": 393, "submissionId": 325473, "judgement": "正确", "points": 100.0, "variant": "original"}
+{"time": "2026-11-03T13:06:14+08:00", "event": "submitting", "contestId": 286, "problemId": 394}
+{"time": "2026-11-03T13:06:14+08:00", "event": "submit_response", "problemId": 394, "response": {"code": 0, "info": "success"}}
+{"time": "2026-11-03T13:06:24+08:00", "event": "judged", "contestId": 286, "problemId": 394, "submissionId": 325547, "judgement": "正确", "points": 100.0, "variant": "original"}
+{"time": "2026-11-03T13:16:29+08:00", "event": "submitting", "contestId": 286, "problemId": 402}
+{"time": "2026-11-03T13:16:29+08:00", "event": "submit_response", "problemId": 402, "response": {"code": 0, "info": "success"}}
+{"time": "2026-11-03T13:16:39+08:00", "event": "judged", "contestId": 286, "problemId": 402, "submissionId": 325615, "judgement": "正确", "points": 100.0, "variant": "original"}
+{"time": "2026-11-03T13:26:44+08:00", "event": "submitting", "contestId": 286, "problemId": 491}
+{"time": "2026-11-03T13:26:44+08:00", "event": "submit_response", "problemId": 491, "response": {"code": 0, "info": "success"}}
+{"time": "2026-11-03T13:26:55+08:00", "event": "judged", "contestId": 286, "problemId": 491, "submissionId": 325696, "judgement": "正确", "points": 100.0, "variant": "original"}
+{"time": "2026-11-03T13:37:00+08:00", "event": "submitting", "contestId": 286, "problemId": 517}
+{"time": "2026-11-03T13:37:00+08:00", "event": "submit_response", "problemId": 517, "response": {"code": 0, "info": "success"}}
+{"time": "2026-11-03T13:37:10+08:00", "event": "judged", "contestId": 286, "problemId": 517, "submissionId": 325768, "judgement": "正确", "points": 100.0, "variant": "original"}
+{"time": "2026-11-03T13:47:15+08:00", "event": "submitting", "contestId": 286, "problemId": 622}
+{"time": "2026-11-03T13:47:15+08:00", "event": "submit_response", "problemId": 622, "response": {"code": 0, "info": "success"}}
+{"time": "2026-11-03T13:47:25+08:00", "event": "judged", "contestId": 286, "problemId": 622, "submissionId": 325820, "judgement": "正确", "points": 100.0, "variant": "original"}
+{"time": "2026-11-03T13:57:31+08:00", "event": "submitting", "contestId": 286, "problemId": 705}
+{"time": "2026-11-03T13:57:31+08:00", "event": "submit_response", "problemId": 705, "response": {"code": 0, "info": "success"}}
+{"time": "2026-11-03T13:57:41+08:00", "event": "judged", "contestId": 286, "problemId": 705, "submissionId": 325836, "judgement": "正确", "points": 100.0, "variant": "original"}
+{"time": "2026-11-03T14:07:46+08:00", "event": "submitting", "contestId": 283, "problemId": 33}
+{"time": "2026-11-03T14:07:46+08:00", "event": "submit_response", "problemId": 33, "response": {"code": 0, "info": "success"}}
+{"time": "2026-11-03T14:07:56+08:00", "event": "judged", "contestId": 283, "problemId": 33, "submissionId": 325873, "judgement": "正确", "points": 100.0, "variant": "original"}
+{"time": "2026-11-03T14:18:01+08:00", "event": "submitting", "contestId": 283, "problemId": 55}
+{"time": "2026-11-03T14:18:01+08:00", "event": "submit_response", "problemId": 55, "response": {"code": 0, "info": "success"}}
+{"time": "2026-11-03T14:18:12+08:00", "event": "judged", "contestId": 283, "problemId": 55, "submissionId": 325927, "judgement": "正确", "points": 100.0, "variant": "original"}
+{"time": "2026-11-03T14:28:17+08:00", "event": "submitting", "contestId": 283, "problemId": 57}
+{"time": "2026-11-03T14:28:17+08:00", "event": "submit_response", "problemId": 57, "response": {"code": 0, "info": "success"}}
+{"time": "2026-11-03T14:28:27+08:00", "event": "judged", "contestId": 283, "problemId": 57, "submissionId": 326009, "judgement": "正确", "points": 100.0, "variant": "original"}
+{"time": "2026-11-03T14:38:32+08:00", "event": "submitting", "contestId": 283, "problemId": 65}
+{"time": "2026-11-03T14:38:32+08:00", "event": "submit_response", "problemId": 65, "response": {"code": 0, "info": "success"}}
+{"time": "2026-11-03T14:38:42+08:00", "event": "judged", "contestId": 283, "problemId": 65, "submissionId": 326113, "judgement": "正确", "points": 100.0, "variant": "original"}
+{"time": "2026-11-03T14:48:47+08:00", "event": "submitting", "contestId": 283, "problemId": 230}
+{"time": "2026-11-03T14:48:47+08:00", "event": "submit_response", "problemId": 230, "response": {"code": 0, "info": "success"}}
+{"time": "2026-11-03T14:48:57+08:00", "event": "judged", "contestId": 283, "problemId": 230, "submissionId": 326221, "judgement": "正确", "points": 100.0, "variant": "original"}
+{"time": "2026-11-03T14:59:03+08:00", "event": "submitting", "contestId": 283, "problemId": 240}
+{"time": "2026-11-03T14:59:03+08:00", "event": "submit_response", "problemId": 240, "response": {"code": 0, "info": "success"}}
+{"time": "2026-11-03T14:59:13+08:00", "event": "judged", "contestId": 283, "problemId": 240, "submissionId": 326330, "judgement": "正确", "points": 100.0, "variant": "original"}
+{"time": "2026-11-03T15:09:18+08:00", "event": "submitting", "contestId": 283, "problemId": 241}
+{"time": "2026-11-03T15:09:18+08:00", "event": "submit_response", "problemId": 241, "response": {"code": 0, "info": "success"}}
+{"time": "2026-11-03T15:09:28+08:00", "event": "judged", "contestId": 283, "problemId": 241, "submissionId": 326461, "judgement": "正确", "points": 100.0, "variant": "original"}
+{"time": "2026-11-03T15:19:33+08:00", "event": "submitting", "contestId": 283, "problemId": 390}
+{"time": "2026-11-03T15:19:33+08:00", "event": "submit_response", "problemId": 390, "response": {"code": 0, "info": "success"}}
+{"time": "2026-11-03T15:19:44+08:00", "event": "judged", "contestId": 283, "problemId": 390, "submissionId": 326567, "judgement": "正确", "points": 100.0, "variant": "original"}
+{"time": "2026-11-03T15:29:49+08:00", "event": "submitting", "contestId": 283, "problemId": 392}
+{"time": "2026-11-03T15:29:49+08:00", "event": "submit_response", "problemId": 392, "response": {"code": 0, "info": "success"}}
+{"time": "2026-11-03T15:29:59+08:00", "event": "judged", "contestId": 283, "problemId": 392, "submissionId": 326675, "judgement": "正确", "points": 100.0, "variant": "original"}
+{"time": "2026-11-03T15:40:04+08:00", "event": "submitting", "contestId": 283, "problemId": 425}
+{"time": "2026-11-03T15:40:04+08:00", "event": "submit_response", "problemId": 425, "response": {"code": 0, "info": "success"}}
+{"time": "2026-11-03T15:40:14+08:00", "event": "judged", "contestId": 283, "problemId": 425, "submissionId": 326751, "judgement": "正确", "points": 100.0, "variant": "original"}
+{"time": "2026-11-03T15:50:19+08:00", "event": "submitting", "contestId": 283, "problemId": 464}
+{"time": "2026-11-03T15:50:20+08:00", "event": "submit_response", "problemId": 464, "response": {"code": 0, "info": "success"}}
+{"time": "2026-11-03T15:50:30+08:00", "event": "judged", "contestId": 283, "problemId": 464, "submissionId": 326781, "judgement": "正确", "points": 100.0, "variant": "original"}
+{"time": "2026-11-03T16:00:35+08:00", "event": "submitting", "contestId": 283, "problemId": 625}
+{"time": "2026-11-03T16:00:35+08:00", "event": "submit_response", "problemId": 625, "response": {"code": 0, "info": "success"}}
+{"time": "2026-11-03T16:00:45+08:00", "event": "judged", "contestId": 283, "problemId": 625, "submissionId": 326819, "judgement": "正确", "points": 100.0, "variant": "original"}
+{"time": "2026-11-03T16:10:50+08:00", "event": "submitting", "contestId": 283, "problemId": 645}
+{"time": "2026-11-03T16:10:50+08:00", "event": "submit_response", "problemId": 645, "response": {"code": 0, "info": "success"}}
+{"time": "2026-11-03T16:11:01+08:00", "event": "judged", "contestId": 283, "problemId": 645, "submissionId": 326886, "judgement": "正确", "points": 100.0, "variant": "original"}
+{"time": "2026-11-03T16:21:06+08:00", "event": "submitting", "contestId": 283, "problemId": 656}
+{"time": "2026-11-03T16:21:06+08:00", "event": "submit_response", "problemId": 656, "response": {"code": 0, "info": "success"}}
+{"time": "2026-11-03T16:21:16+08:00", "event": "judged", "contestId": 283, "problemId": 656, "submissionId": 326987, "judgement": "正确", "points": 100.0, "variant": "original"}
+{"time": "2026-11-03T16:31:21+08:00", "event": "submitting", "contestId": 283, "problemId": 703}
+{"time": "2026-11-03T16:31:21+08:00", "event": "submit_response", "problemId": 703, "response": {"code": 0, "info": "success"}}
+{"time": "2026-11-03T16:31:31+08:00", "event": "judged", "contestId": 283, "problemId": 703, "submissionId": 327105, "judgement": "正确", "points": 100.0, "variant": "original"}
+{"time": "2026-11-03T16:31:31+08:00", "event": "finished", "passed": 29, "failed": []}

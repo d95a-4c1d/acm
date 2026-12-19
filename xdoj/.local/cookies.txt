@@ -1,0 +1,5 @@
+# Netscape HTTP Cookie File
+# http://curl.haxx.se/rfc/cookie_spec.html
+# This is a generated file!  Do not edit.
+
+47.92.139.74	FALSE	/xdoj-ssm	FALSE		JSESSIONID	BBE5DC2A1A3ECA992269465DF2687E1A
